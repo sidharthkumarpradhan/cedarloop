@@ -1,0 +1,6 @@
+{
+  "name": "cedarloop",
+  "private": true,
+  "description": "CedarLoop: affordable housing compliance tracker (lease renewals and income recertifications).",
+  "engines": { "node": ">=20" }
+}
