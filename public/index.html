@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CedarLoop – Lease renewals &amp; recertifications, without the chase</title>
+<meta name="description" content="CedarLoop keeps affordable housing lease renewals and income recertifications on track: fixed-rule reminders, a document checklist, a private resident portal, and Claude-drafted follow-ups that staff approve.">
+<meta property="og:title" content="CedarLoop – compliance without the chase">
+<meta property="og:description" content="Lease renewals and recertifications for affordable housing, with staff in control of every message.">
+<meta name="theme-color" content="#1e6b55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%231e6b55%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%2282%2025%22%20stroke-linecap%3D%22round%22%20transform%3D%22rotate%28-62%2020%2020%29%22/%3E%3Cpath%20d%3D%22M20%208.5l-5.5%207.2h3.3l-4.8%206.6h4.6l-4.3%206h13.4l-4.3-6h4.6l-4.8-6.6h3.3z%22%20fill%3D%22%231e6b55%22/%3E%3Crect%20x%3D%2218.6%22%20y%3D%2228.3%22%20width%3D%222.8%22%20height%3D%224.6%22%20rx%3D%221%22%20fill%3D%22%231e6b55%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f0;--bg2:#efede5;--card:#ffffff;--text:#17211c;--muted:#5f6b64;--faint:#636c67;--line:#e4e2d9;--line2:#d6d3c7;
+  --brand:#1e6b55;--brand2:#277a61;--brand-ink:#ffffff;--soft:#e6f1ec;--shadow:0 1px 2px rgba(23,33,28,.05),0 6px 24px rgba(23,33,28,.06);
+  --red:#c0352b;--red-bg:#fdeceb;--yellow:#8a6100;--yellow-bg:#fff4cc;--orange:#a3470a;--orange-bg:#ffead9;
+  --blue:#1d5fc4;--blue-bg:#e5eeff;--violet:#6c3fc6;--violet-bg:#f0e9ff;--green:#167a4a;--green-bg:#dff5e8;--gray:#5f6b64;--gray-bg:#efeee8;
+  --radius:14px;
+}
+[data-theme=dark]{
+  --bg:#0e1512;--bg2:#121b17;--card:#16201b;--text:#e7eee9;--muted:#9fb0a7;--faint:#8d9d94;--line:#24322b;--line2:#2e3e36;
+  --brand:#5cc7a2;--brand2:#7ad8b6;--brand-ink:#08120e;--soft:#18302a;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35);
+  --red:#ff8a80;--red-bg:#3a1714;--yellow:#ffd666;--yellow-bg:#352a07;--orange:#ffab70;--orange-bg:#3a210d;
+  --blue:#93b8ff;--blue-bg:#14254a;--violet:#c4a8ff;--violet-bg:#2a1b4d;--green:#74e0a8;--green-bg:#0f2f1f;--gray:#a7b3ad;--gray-bg:#222d28;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px;font-weight:600}
+h2{font-size:19px;margin:28px 0 12px;font-weight:600}
+h3{font-size:16px;margin:0;font-weight:600}
+select,input,textarea,button{font:inherit;color:var(--text)}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.muted{color:var(--muted)}.faint{color:var(--faint)}.small{font-size:13px}.tiny{font-size:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:14px;text-decoration:none;color:var(--text);transition:border-color .15s,background .15s,transform .05s}
+.btn:hover{border-color:var(--brand)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.primary:hover{background:var(--brand2);border-color:var(--brand2)}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn.ghost:hover{background:var(--soft)}
+.btn.lg{padding:12px 20px;font-size:15px;border-radius:12px}
+.btn.sm{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.field{background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:8px 11px;outline:none}
+.field:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--soft)}
+textarea{width:100%;min-height:78px;resize:vertical;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;outline:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.stack>*+*{margin-top:12px}
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;margin:2px 4px 2px 0;background:var(--gray-bg);color:var(--gray);white-space:nowrap;line-height:1.4}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85}
+.badge.nodot::before{display:none}
+.c-red{background:var(--red-bg);color:var(--red)}.c-yellow{background:var(--yellow-bg);color:var(--yellow)}.c-orange{background:var(--orange-bg);color:var(--orange)}
+.c-blue{background:var(--blue-bg);color:var(--blue)}.c-violet{background:var(--violet-bg);color:var(--violet)}.c-green{background:var(--green-bg);color:var(--green)}.c-gray{background:var(--gray-bg);color:var(--gray)}
+/* progress */
+.prog{display:flex;align-items:center;gap:8px;min-width:130px}
+.bar{flex:1;height:7px;border-radius:99px;background:var(--gray-bg);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .r{background:var(--green)}.bar .s{background:#e3b341}
+.prog span{font-size:12px;color:var(--muted);white-space:nowrap}
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%}
+th,td{padding:12px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--faint);font-weight:600;white-space:nowrap;background:var(--bg2)}
+tr:last-child td{border-bottom:0}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover td{background:var(--bg2)}
+.unitchip{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:30px;padding:0 8px;border-radius:9px;background:var(--soft);color:var(--brand);font-weight:700;font-size:13px;text-decoration:none}
+.who{font-weight:600;white-space:nowrap}
+td.nw{white-space:nowrap}
+td.stk .badge{display:flex;width:max-content;max-width:190px;white-space:normal;margin:3px 0}
+.tbl th{white-space:normal;min-width:70px}
+.days{font-variant-numeric:tabular-nums;white-space:nowrap}
+.days.neg{color:var(--red);font-weight:600}
+.days.soon{color:var(--orange);font-weight:600}
+/* landing */
+.lp-nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 32px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:22px;color:var(--text);text-decoration:none}
+.logo svg{width:34px;height:34px;color:var(--brand)}
+.logo small{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:500;color:var(--faint);letter-spacing:.2px;margin-top:-3px}
+.lp-links{display:flex;gap:6px;align-items:center}
+.lp-links a.l{color:var(--muted);text-decoration:none;font-weight:500;padding:8px 12px;border-radius:8px}
+.lp-links a.l:hover{color:var(--text);background:var(--bg2)}
+.hero{position:relative;overflow:hidden;padding:72px 32px 64px}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:780px;height:780px;border-radius:50%;background:radial-gradient(circle at center,color-mix(in srgb,var(--brand) 22%,transparent),transparent 65%);pointer-events:none}
+.hero-in{position:relative;min-width:0;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--soft);color:var(--brand);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px}
+.hero h1{font-size:54px;line-height:1.05;margin:18px 0 18px;font-weight:600}
+.hero h1 em{font-style:italic;color:var(--brand)}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:540px;margin:0 0 28px}
+.trust{display:flex;gap:22px;margin-top:30px;flex-wrap:wrap}
+.trust div{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.trust svg{color:var(--brand)}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px -20px rgba(23,33,28,.25),var(--shadow);padding:18px;transform:rotate(-1deg)}
+.mock-top{display:flex;gap:6px;margin-bottom:14px}.mock-top i{width:10px;height:10px;border-radius:50%;background:var(--line2)}
+.mock-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.mock-stats div{background:var(--bg2);border-radius:12px;padding:10px 12px}
+.mock-stats b{display:block;font-family:Fraunces,serif;font-size:24px}
+.mock-stats span{font-size:11.5px;color:var(--muted)}
+.mock-row{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;padding:10px 4px;border-top:1px solid var(--line)}
+.mock-row .nm{font-weight:600;font-size:14px}
+.signin{margin-top:22px;max-width:520px}
+.signin .me{display:flex;align-items:center;gap:12px}
+.signin img{width:40px;height:40px;border-radius:50%}
+.section{max-width:1180px;margin:0 auto;padding:64px 32px}
+.section .kicker{color:var(--brand);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+.section h2{font-size:36px;margin:8px 0 14px}
+.section p.lead{color:var(--muted);font-size:17px;max-width:640px;margin:0}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.feature .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px}
+.feature .ico svg{width:22px;height:22px}
+.feature h3{font-size:18px;margin-bottom:6px}
+.feature p{color:var(--muted);margin:0;font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.step{padding:22px;border-radius:18px;border:1px dashed var(--line2)}
+.step .n{font-family:Fraunces,serif;font-size:34px;color:var(--brand);line-height:1}
+.step h3{margin:10px 0 6px;font-size:18px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+.band{background:var(--brand);color:var(--brand-ink);border-radius:24px;padding:40px;display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center}
+.band h2{color:var(--brand-ink);margin:0 0 10px;font-size:32px}
+.band p{margin:0;opacity:.9}
+.band ul{list-style:none;margin:0;padding:0}
+.band li{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.foot{max-width:1180px;margin:0 auto;padding:30px 32px 50px;color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line)}
+/* app shell */
+.shell{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px}
+.side .logo{padding:4px 8px 18px}
+.side nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.side .grp{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--faint);font-weight:600;padding:14px 10px 6px}
+.side nav a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:14.5px}
+.side nav a:hover{background:var(--bg2);color:var(--text)}
+.side nav a.on{background:var(--soft);color:var(--brand);font-weight:600}
+.side nav a .cnt{margin-left:auto;background:var(--red);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px}
+[data-theme=dark] .side nav a .cnt{color:#1a0c0a}
+.side .foot2{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.mechip{display:flex;align-items:center;gap:10px;padding:6px 8px}
+.mechip img{width:32px;height:32px;border-radius:50%}
+.mechip b{display:block;font-size:13.5px;line-height:1.2}
+.mechip span{font-size:12px;color:var(--faint)}
+.main{min-width:0}
+.topbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 30px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.crumbs{color:var(--faint);font-size:13.5px}
+.crumbs b{color:var(--text);font-weight:600}
+.content{max-width:1180px;margin:0 auto;padding:26px 30px 60px}
+.rolebox{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--brand-ink);border-radius:18px;padding:18px 22px;margin-bottom:20px;box-shadow:var(--shadow)}
+.rolebox .badge{background:rgba(255,255,255,.2);color:var(--brand-ink)}
+.rolebox h1{margin:0;font-size:24px;color:var(--brand-ink)}
+.rolebox p{margin:2px 0 0;opacity:.9;font-size:14px}
+.rolebox .ri{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.rolebox .ri svg{width:24px;height:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--text);transition:transform .12s,border-color .12s}
+.stat:hover{transform:translateY(-2px);border-color:var(--line2)}
+.stat .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.stat b{display:block;font-family:Fraunces,serif;font-size:28px;line-height:1.1;font-weight:600}
+.stat span{font-size:13px;color:var(--muted)}
+.headline{display:flex;align-items:center;gap:10px;font-weight:600;margin:0 0 14px;padding:12px 16px;border-radius:12px;background:var(--red-bg);color:var(--red)}
+.headline.ok{background:var(--green-bg);color:var(--green)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.search{position:relative;flex:1;min-width:220px;max-width:380px}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--faint)}
+.search input{width:100%;padding-left:36px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip .n{opacity:.7;margin-left:4px}
+.legend{display:flex;gap:4px 10px;flex-wrap:wrap;margin-top:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kv .k{font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+.kv .v{font-size:17px;font-weight:600;margin-top:2px}
+.docline{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.docline:first-child{border-top:0}
+.docline .dn{flex:1;font-weight:500}
+.dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
+.dot svg{width:16px;height:16px}
+.notice{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);box-shadow:var(--shadow);margin-bottom:12px}
+.notice p{margin:10px 0 0}
+.empty{padding:34px;text-align:center;color:var(--muted)}
+.empty svg{width:30px;height:30px;color:var(--faint);margin-bottom:6px}
+.banner{display:flex;gap:10px;align-items:center;background:var(--yellow-bg);color:var(--yellow);border-radius:12px;padding:11px 14px;margin-bottom:16px;font-size:14px;font-weight:500}
+.banner.blue{background:var(--blue-bg);color:var(--blue)}
+.unithead{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.avatar{width:56px;height:56px;border-radius:16px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:600;font-size:22px;flex:none}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-weight:500;font-size:14px;margin-bottom:14px}
+.back:hover{color:var(--brand)}
+.windows{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.win{border-radius:14px;padding:14px 16px}
+.win b{font-family:Fraunces,serif;font-size:26px;display:block;line-height:1.1}
+.win span{font-size:13px;font-weight:500}
+/* chat */
+.chatwrap{display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);height:460px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+#chatlog{min-width:0;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:78%;padding:11px 15px;border-radius:16px;word-wrap:break-word;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:var(--brand);color:var(--brand-ink);border-bottom-right-radius:5px}
+.msg.a{align-self:flex-start;background:var(--bg2);border-bottom-left-radius:5px}
+.chatbar{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.chatbar input{flex:1;min-width:0}
+.suggest{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.suggest .chip{white-space:normal;text-align:left}
+/* resident */
+.welcome{position:relative;overflow:hidden;border-radius:22px;padding:28px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--brand-ink);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;box-shadow:var(--shadow);margin-bottom:20px}
+.welcome::after{content:"";position:absolute;right:-60px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
+.welcome h1{color:var(--brand-ink);font-size:32px;margin:0 0 6px}
+.welcome p{margin:0;opacity:.92;font-size:16px;max-width:520px}
+.ring{--p:0;--q:0;width:118px;height:118px;border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),#f4c95d 0 calc(var(--q)*1%),rgba(255,255,255,.22) 0);display:grid;place-items:center;position:relative;z-index:1}
+.ring div{width:92px;height:92px;border-radius:50%;background:var(--brand);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring b{font-family:Fraunces,serif;font-size:26px;display:block}
+.ring span{font-size:11px;opacity:.9}
+.checklist .item{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px;box-shadow:var(--shadow)}
+.checklist .item.done{background:var(--bg2);box-shadow:none}
+.checklist .item.done .t{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line2)}
+.checklist .t{font-weight:600}
+.checklist .s{font-size:13px;color:var(--muted)}
+.checklist .box{width:28px;height:28px;border-radius:9px;border:2px solid var(--line2);display:grid;place-items:center;flex:none}
+.checklist .box.ok{background:var(--green);border-color:var(--green);color:#fff}
+.checklist .box.wait{background:var(--yellow-bg);border-color:#e3b341;color:var(--yellow)}
+.checklist .box svg{width:16px;height:16px}
+.quote{border-left:3px solid var(--line2);background:var(--bg2);border-radius:8px;padding:9px 13px;margin:0 0 10px;white-space:pre-wrap}
+.quote .tiny{display:block;margin-bottom:2px}
+.notice.nsr{border-color:var(--orange)}
+.misslist .badge{margin:2px 4px 2px 0}
+.aihead{display:flex;gap:12px;align-items:flex-start}
+.aihead .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.spin-sm{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:currentColor;border-radius:50%;animation:sp .8s linear infinite}
+.btn:focus-visible,a:focus-visible,.chip:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,10px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:all .2s;pointer-events:none;z-index:50;font-weight:500;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.loading{display:grid;place-items:center;min-height:60vh;color:var(--muted)}
+.spinner{width:28px;height:28px;border:3px solid var(--line2);border-top-color:var(--brand);border-radius:50%;animation:sp 0.8s linear infinite;margin:0 auto 10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.people{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.person{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
+.person img{width:30px;height:30px;border-radius:50%}
+.person .nm{flex:1;font-weight:600;font-size:14px}
+@media (max-width:1000px){
+  .hero-in{grid-template-columns:1fr}.hero h1{font-size:42px}.mock{transform:none}
+  .features{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.band{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rolebox{flex-direction:column;align-items:flex-start}
+  .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}
+  .side .logo{padding:0 8px 0 0}
+  .side nav{flex-direction:row;overflow-x:auto;flex-basis:100%;order:3;margin-top:8px}
+  .side nav a{white-space:nowrap}
+  .side .grp{display:none}
+  .side .foot2{border:0;padding:0;flex-direction:row;margin-left:auto}
+  .mechip div{display:none}
+  .topbar{position:static;padding:12px 16px}.content{padding:18px 16px 50px}
+  .grid2,.windows{grid-template-columns:1fr}
+  .lp-links a.l{display:none}.lp-nav{padding:12px 16px}.hero,.section{padding-left:16px;padding-right:16px}
+  .welcome{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .lp-nav .tlabel,.lp-nav .logo small,.side .tlabel{display:none}
+  .lp-nav .btn.primary{padding:8px 12px}
+  .hero-in>*{min-width:0}.trust{gap:10px 18px}
+  .tbl{overflow:visible;border:0;background:transparent;box-shadow:none}
+  .tbl table,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl thead{display:none}
+  .tbl tr{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:8px 0;box-shadow:var(--shadow)}
+  .tbl td{border:0;padding:5px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;text-align:right}
+  .tbl td::before{content:attr(data-label);font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--faint);font-weight:600;text-align:left;flex:none}
+  .tbl td[data-label=""]::before{display:none}
+  .tbl td.stk,.tbl td.misslist{flex-wrap:wrap}
+  .tbl td.stk .badge{max-width:none}
+  .tbl .prog{min-width:0;flex:1;max-width:200px}
+  .docline{flex-wrap:wrap}.docline .dn{flex-basis:calc(100% - 44px)}.docline>.badge{margin-left:42px}.docline>.row{flex-basis:100%;padding-left:42px}
+  .notice .row.between{gap:6px}
+  #chatlog{padding:12px}.msg{max-width:92%}
+  h1{font-size:24px}
+.features,.stats,.grid3{grid-template-columns:1fr}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div id="root"><div class="loading"><div><div class="spinner"></div>Loading CedarLoop…</div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/runtime.js"></script>
+<script>
+(function(){
+"use strict";
+/* ================= constants ================= */
+var STATUS_RENEWAL=["Not Started","Notice Sent","Renewed","No Response"];
+var NOTICE_TYPES={90:"Renewal 90 Day",60:"Renewal 60 Day",30:"Renewal 30 Day"};
+var MANAGER="Compliance Manager";
+var DEMO=!!window.CEDARLOOP_STANDALONE; /* set by runtime.js on the public demo site */
+var ICONS={
+ home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ calendar:'<rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12.5l2 2 4-4"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ sparkles:'<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+ out:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>',
+ check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+ alert:'<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ chev:'<path d="m9 6 6 6-6 6"/>',
+ left:'<path d="M19 12H5M11 18l-6-6 6-6"/>',
+ shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+ bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+ send:'<path d="M21.5 2.5 10.5 13.5M21.5 2.5l-7 19-4-8-8-4z"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ dollar:'<path d="M12 2.5v19M16.5 6.5c-1-1.2-2.6-1.8-4.5-1.8-2.6 0-4.3 1.3-4.3 3.1 0 4.5 9.3 2.2 9.3 6.9 0 1.9-1.9 3.4-4.8 3.4-2.3 0-4.2-.8-5.2-2.2"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
+ inbox:'<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/>'
+};
+function ic(n,cls){return '<svg class="i '+(cls||"")+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||"")+'</svg>';}
+var LOGO='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="82 25" stroke-linecap="round" transform="rotate(-62 20 20)"/><path d="M20 8.5l-5.5 7.2h3.3l-4.8 6.6h4.6l-4.3 6h13.4l-4.3-6h4.6l-4.8-6.6h3.3z" fill="currentColor"/><rect x="18.6" y="28.3" width="2.8" height="4.6" rx="1" fill="currentColor"/></svg>';
+
+/* ================= state ================= */
+var A={db:null,user:null,sample:null,me:null,mgr:false,auth:"loading"}; // auth: loading|signedOut|manager|resident|noAccess
+var S={units:{},docs:{},files:{},notices:{},residents:{},mine:null};
+var loaded={units:false,docs:false,files:false,notices:false,residents:false};
+var R={page:"home",param:null};
+var preview=null;
+var ui={q:"",filter:"all",rf:"all",nf:"all",pq:"",punit:"2A",rq:"",rqUnit:"4B",busy:null};
+var chat=[],aiDraft="",aiBusy=false;
+var creating={},queues={},syncing={},pendingRender=false,slow=false,schedT=null;
+
+/* ================= helpers ================= */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function pad(n){return (n<10?"0":"")+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function utc(s){var p=String(s).split("-");return Date.UTC(+p[0],+p[1]-1,+p[2]);}
+function diff(a,b){return Math.round((utc(b)-utc(a))/86400000);}
+function dObj(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function fmt(s){return s?dObj(s).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"—";}
+function fmtLong(s){return dObj(s).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});}
+function daysTxt(n){if(n==null)return "—";if(n===0)return "Today";if(n===1)return "1 day";if(n===-1)return "1 day ago";return n>0?n+" days":(-n)+" days ago";}
+function daysHtml(n,soon){return '<span class="days'+(n<0?" neg":(soon&&n<=soon?" soon":""))+'">'+daysTxt(n)+'</span>';}
+function money(n){return n==null?"—":"$"+Number(n).toLocaleString("en-US");}
+function first(name){return String(name||"").split(" ")[0];}
+function initials(n){return String(n||"?").split(" ").map(function(x){return x[0]||"";}).join("").slice(0,2).toUpperCase();}
+function slug(c){return String(c).toLowerCase();}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("show");},2800);}
+function errMsg(e){return (e&&e.message)||"please try again";}
+var COLORS={"90-Day Reminder":"c-blue","60-Day Reminder":"c-orange","30-Day Reminder":"c-yellow","No Response":"c-red","Overdue":"c-red","Over Income Limit – Staff to review":"c-violet",
+ "Missing Documents":"c-red","Waiting on Staff":"c-yellow","Ready for Staff Review":"c-blue","Approved by Staff":"c-green",
+ "Requested":"c-red","Submitted by Resident":"c-yellow","Received by Staff":"c-green",
+ "Draft":"c-yellow","Needs Staff Review":"c-orange","Approved":"c-green","Shared":"c-blue",
+ "Not Started":"c-gray","Notice Sent":"c-blue","Renewed":"c-green"};
+function badge(t,cls){return '<span class="badge '+(cls||COLORS[t]||"c-gray")+'">'+esc(t)+'</span>';}
+function greet(){var h=new Date().getHours();return h<12?"Good morning":h<17?"Good afternoon":"Good evening";}
+
+/* ================= derived ================= */
+function unitList(){return Object.keys(S.units).map(function(k){return S.units[k];}).sort(function(a,b){return (a.order||0)-(b.order||0);});}
+function pendingReqs(code){ // resident submissions not yet written to docs
+  var set={};Object.keys(S.residents).forEach(function(k){var r=S.residents[k];if(r&&r.unit===code&&Array.isArray(r.requests))r.requests.forEach(function(id){set[id]=1;});});return set;}
+function docsOf(code){
+  var req=pendingReqs(code);
+  return Object.keys(S.docs).map(function(k){var d=S.docs[k];var st=d.status;if(st==="Requested"&&req[k])st="Submitted by Resident";return {id:k,unit:d.unit,name:d.name,status:st,due:d.due,income:d.income,limit:d.limit,order:d.order||0};})
+    .filter(function(d){return d.unit===code;}).sort(function(a,b){return a.order-b.order;});
+}
+function noticesOf(code){return Object.keys(S.notices).map(function(k){var n=S.notices[k];return Object.assign({id:k},n);}).filter(function(n){return n.unit===code;}).sort(byCreated);}
+function byCreated(a,b){var x=(a.dateCreated||"")+(a.createdTs||0),y=(b.dateCreated||"")+(b.createdTs||0);return x<y?-1:x>y?1:0;}
+function isRenewal(n){return /^Renewal/.test(n.type||"");}
+function editable(n){return n.status==="Draft"||n.status==="Needs Staff Review";}
+function info(u){
+  var T=todayStr(),ds=docsOf(u.unit),f0=ds[0]||{};
+  var leaseDays=u.leaseEnd?diff(T,u.leaseEnd):null,dueDays=f0.due?diff(T,f0.due):null;
+  var rec=ds.filter(function(d){return d.status==="Received by Staff";}).length;
+  var sub=ds.filter(function(d){return d.status==="Submitted by Resident";}).length;
+  var allRec=ds.length>0&&rec===ds.length;
+  var f=S.files[slug(u.unit)],approved=!!(f&&f.approved&&allRec);
+  var fs="—";
+  if(approved)fs="Approved by Staff";
+  else if(ds.some(function(d){return d.status==="Requested";}))fs="Missing Documents";
+  else if(sub)fs="Waiting on Staff";
+  else if(allRec)fs="Ready for Staff Review";
+  var rem=null,win=null;
+  if(leaseDays!=null){if(leaseDays>60&&leaseDays<=90){rem="90-Day Reminder";win=90;}else if(leaseDays>30&&leaseDays<=60){rem="60-Day Reminder";win=60;}else if(leaseDays<=30){rem="30-Day Reminder";win=30;}}
+  var noResp=leaseDays!=null&&leaseDays<=30&&(u.renewalStatus==="Not Started"||u.renewalStatus==="Notice Sent");
+  var overdue=dueDays!=null&&dueDays<0&&!approved,over=f0.income!=null&&f0.limit!=null&&f0.income>f0.limit;
+  return {docs:ds,due:f0.due,dueDays:dueDays,income:f0.income,limit:f0.limit,leaseDays:leaseDays,rec:rec,sub:sub,total:ds.length,
+    fileStatus:fs,approved:approved,approvedBy:f&&f.approvedBy,approvedAt:f&&f.approvedAt,overdue:overdue,over:over,reminder:rem,win:win,noResp:noResp,
+    attention:!approved&&(fs==="Missing Documents"||fs==="Waiting on Staff"||fs==="Ready for Staff Review"||overdue)};
+}
+function flags(i,opt){
+  var h="";
+  if(i.reminder&&!(opt&&opt.noRem))h+=badge(i.reminder);
+  if(i.noResp)h+=badge("No Response");
+  if(i.overdue)h+=badge("Overdue");
+  if(i.over)h+=badge("Over Income Limit – Staff to review");
+  return h;
+}
+function progress(rec,sub,total,label){
+  var pr=total?rec/total*100:0,ps=total?sub/total*100:0;
+  return '<div class="prog" title="'+rec+' of '+total+' received by staff"><div class="bar"><i class="r" style="width:'+pr+'%"></i><i class="s" style="width:'+ps+'%"></i></div><span>'+(label||rec+" of "+total+" received")+'</span></div>';
+}
+
+/* ================= writes ================= */
+function q(path,fn){var p=(queues[path]||Promise.resolve()).then(fn,fn);queues[path]=p.catch(function(){});return p;}
+function upd(path,data){return q(path,function(){return A.db.doc(path).update(data);}).then(function(){return true;},function(e){toast("Couldn't save: "+errMsg(e));return false;});}
+function setP(path,data){return q(path,function(){return A.db.doc(path).set(data);}).then(function(){return true;},function(e){toast("Couldn't save: "+errMsg(e));return false;});}
+function isMgr(){return A.auth==="manager";}
+async function clearApproval(code){var f=S.files[slug(code)];if(f&&f.approved)await upd("files/"+slug(code),{approved:false,approvedAt:null,approvedBy:null});}
+async function setDocStatus(id,to){
+  var d=S.docs[id];if(!d||!isMgr())return;
+  if(d.status===to)return;
+  if(await upd("docs/"+id,{status:to}))await clearApproval(d.unit);
+}
+async function residentSubmit(id){
+  if(A.auth!=="resident"||!S.mine)return;
+  var doc=(S.mine.docs||[]).filter(function(d){return d.id===id;})[0];
+  if(!doc||doc.status!=="Requested")return;
+  var reqs=(S.mine.requests||[]).slice();if(reqs.indexOf(id)<0)reqs.push(id);
+  if(await upd("residents/"+A.me.id,{requests:reqs}))toast("Marked as submitted. The office will review it.");
+}
+async function approveFile(code){
+  if(!isMgr())return;var u=S.units[slug(code)];if(!u)return;
+  if(info(u).fileStatus!=="Ready for Staff Review")return;
+  if(await setP("files/"+slug(code),{unit:code,approved:true,approvedAt:todayStr(),approvedBy:MANAGER}))toast("File approved for Unit "+code);
+}
+async function setRenewal(code,val){if(isMgr())await upd("units/"+slug(code),{renewalStatus:val});}
+async function saveNotice(id,field,val){var n=S.notices[id];if(!isMgr()||!n||!editable(n)||n[field]===val)return;var o={};o[field]=val;await upd("notices/"+id,o);}
+async function approveNotice(id){
+  if(!isMgr())return;var n=S.notices[id];if(!n||!editable(n))return;
+  var ta=document.getElementById("ta-"+id+"-message"),tn=document.getElementById("ta-"+id+"-staffNote");
+  var msg=ta?ta.value:n.message;
+  if(!String(msg||"").trim()){toast("Write a message to the resident before approving.");if(ta)ta.focus();return;}
+  var data={status:"Approved",dateApproved:todayStr(),approvedBy:MANAGER,message:msg};
+  if(tn)data.staffNote=tn.value;
+  if(await upd("notices/"+id,data)){
+    var u=S.units[slug(n.unit)];
+    if(isRenewal(n)&&u&&u.renewalStatus==="Not Started")await upd("units/"+slug(n.unit),{renewalStatus:"Notice Sent"});
+    toast("Notice approved. "+first(u&&u.resident)+" can see it now.");
+  }
+}
+async function deleteNotice(id){
+  var n=S.notices[id];if(!isMgr()||!n||!editable(n)||isRenewal(n))return;
+  try{await q("notices/"+id,function(){return A.db.doc("notices/"+id).delete();});toast("Draft deleted");}catch(e){toast("Couldn't delete: "+errMsg(e));}
+}
+/* ---------- AI follow-up (Claude) ---------- */
+var FU_SYSTEM='You are the follow-up assistant for the compliance team at CedarLoop, an affordable housing property. Write a short, friendly reminder to the resident, under 80 words. Name every missing document exactly and give the due date. Tell them to upload the documents or bring them to the office. Never say whether a resident is eligible or qualifies. Never mention income or income limits. Never promise an outcome. If the resident asks about eligibility, income, or whether they can stay, do not answer. Reply only with: "Needs Staff Review"';
+function isNeedsReview(t){var s=String(t||"").trim().replace(/^["'\u201c\u201d*\s]+|["'\u201c\u201d.*!\s]+$/g,"").toLowerCase();return s==="needs staff review";}
+function mentionsBlocked(t){return /\b(income|eligib\w*|qualif\w*)\b/i.test(String(t||""));}
+function residentFacts(code){
+  var u=S.units[slug(code)];if(!u)return null;var i=info(u);
+  var miss=i.docs.filter(function(d){return d.status==="Requested";}).map(function(d){return d.name;});
+  return {u:u,i:i,miss:miss,text:"Resident first name: "+first(u.resident)+"\nUnit: "+u.unit+"\nDocuments still marked Requested:\n"+(miss.length?miss.map(function(m){return "- "+m;}).join("\n"):"- none")+"\nRecertification due date: "+(i.due?fmtLong(i.due):"not set")};
+}
+async function askClaude(content){var r=await A.sample([{role:"user",content:content}],{cache:false});return String((r&&r.text)||"").trim();}
+function aiErr(e){return e&&e.code==="not_granted"?"Claude isn't available in this view.":e&&e.code==="rate_limited"?"Claude is busy right now. Please wait a moment and try again.":"Couldn't reach Claude. Please try again.";}
+async function saveFollowUp(code,reply,extra,note){
+  var exact=isNeedsReview(reply),blocked=!exact&&mentionsBlocked(reply),nsr=exact||blocked;
+  var now=Date.now(),id=slug(code)+"-fu-"+now.toString(36);
+  var data=Object.assign({unit:code,type:"Missing Documents",message:exact?"":reply,status:nsr?"Needs Staff Review":"Draft",
+    staffNote:exact?"Eligibility question: staff must decide.":blocked?"Claude's draft mentioned income or eligibility, so it was held. Staff must review before anything is sent.":(note||""),
+    dateCreated:todayStr(),createdTs:now,dateApproved:null,approvedBy:null},extra||{});
+  var ok=await setP("notices/"+id,data);
+  return ok?data.status:null;
+}
+async function draftFollowUp(code){
+  if(!isMgr()||!A.sample||ui.busy)return;
+  var f=residentFacts(code);if(!f)return;
+  if(!f.miss.length){toast("Unit "+code+" has no documents marked Requested.");return;}
+  ui.busy="fu-"+code;render(true);
+  try{
+    var reply=await askClaude(FU_SYSTEM+"\n\n---\n"+f.text+"\n\nWrite the reminder to "+first(f.u.resident)+" now. Reply with the message text only.");
+    if(!reply)throw {code:"empty"};
+    var notes=[];
+    if(!isNeedsReview(reply)&&!mentionsBlocked(reply)){
+      var low=reply.toLowerCase(),gone=f.miss.filter(function(m){return low.indexOf(m.toLowerCase())<0;});
+      if(gone.length)notes.push("Check before approving: the draft may not name "+gone.join(", ")+".");
+      var wc=reply.split(/\s+/).filter(Boolean).length;if(wc>=80)notes.push("Check before approving: the draft is "+wc+" words (limit is under 80).");
+    }
+    var st=await saveFollowUp(f.u.unit,reply,{source:"Missing documents follow-up"},notes.join(" "));
+    if(st)toast(st==="Draft"?"Draft saved for Unit "+f.u.unit+". Review it below.":"Saved as Needs Staff Review for Unit "+f.u.unit+".");
+  }catch(e){toast(aiErr(e));}
+  ui.busy=null;render(true);
+}
+async function draftReply(){
+  if(!isMgr()||!A.sample||ui.busy)return;
+  var code=ui.rqUnit,qtxt=String(ui.rq||"").trim();
+  if(!qtxt){toast("Paste the resident's message first.");return;}
+  var f=residentFacts(code);if(!f)return;
+  ui.busy="rq";render(true);
+  try{
+    var reply=await askClaude(FU_SYSTEM+"\n\n---\n"+f.text+"\n\nMessage from the resident:\n\"\"\"\n"+qtxt+"\n\"\"\"\n\nWrite a short reply to the resident that follows every instruction above. Reply with the message text only.");
+    if(!reply)throw {code:"empty"};
+    var st=await saveFollowUp(f.u.unit,reply,{source:"Resident question",residentQuestion:qtxt});
+    if(st){ui.rq="";toast(st==="Draft"?"Draft reply saved. Review it below.":"Needs Staff Review. No reply was created for the resident.");}
+  }catch(e){toast(aiErr(e));}
+  ui.busy=null;render(true);
+}
+function allLoaded(){return loaded.units&&loaded.docs&&loaded.files&&loaded.notices&&loaded.residents;}
+async function ensureNotices(){
+  if(!isMgr()||!allLoaded())return;
+  var T=todayStr();
+  for(var k=0,us=unitList();k<us.length;k++){
+    var u=us[k],i=info(u);if(!i.win)continue;
+    var id=slug(u.unit)+"-r"+i.win;if(S.notices[id]||creating[id])continue;
+    creating[id]=true;
+    var msg="Hi "+first(u.resident)+", your lease for Unit "+u.unit+" ends on "+fmtLong(u.leaseEnd)+". Please contact the office to let us know if you plan to renew.";
+    if(!(await setP("notices/"+id,{unit:u.unit,type:NOTICE_TYPES[i.win],message:msg,status:"Draft",staffNote:"",dateCreated:T,dateApproved:null,approvedBy:null})))delete creating[id];
+  }
+}
+/* resident mirrors: each linked resident gets a private copy of their own unit only */
+function mirrorFor(code){
+  var u=S.units[slug(code)];if(!u)return null;
+  var i=info(u);
+  return {unit:u.unit,resident:u.resident,leaseEnd:u.leaseEnd,due:i.due||null,
+    docs:docsOf(u.unit).map(function(d){var st=S.docs[d.id].status;return {id:d.id,name:d.name,status:st};}),
+    notices:noticesOf(u.unit).filter(function(n){return n.status==="Approved";}).map(function(n){return {id:n.id,type:n.type,message:n.message,dateApproved:n.dateApproved};})};
+}
+async function processRequests(){
+  var ids=Object.keys(S.residents);
+  for(var k=0;k<ids.length;k++){
+    var rid=ids[k],r=S.residents[rid];
+    if(!r||!Array.isArray(r.requests)||!r.requests.length||syncing["req"+rid])continue;
+    syncing["req"+rid]=true;
+    try{
+      for(var j=0;j<r.requests.length;j++){var did=r.requests[j],d=S.docs[did];
+        if(d&&d.unit===r.unit&&d.status==="Requested")await setDocStatus(did,"Submitted by Resident");}
+      await upd("residents/"+rid,{requests:[]});
+    }finally{delete syncing["req"+rid];}
+  }
+}
+async function syncMirrors(){
+  var ids=Object.keys(S.residents);
+  for(var k=0;k<ids.length;k++){
+    var rid=ids[k],r=S.residents[rid];if(!r||syncing["m"+rid])continue;
+    if(Array.isArray(r.requests)&&r.requests.length)continue; // wait until requests are applied
+    var want=mirrorFor(r.unit);if(!want)continue;
+    var ch={},any=false;
+    Object.keys(want).forEach(function(f){if(JSON.stringify(want[f])!==JSON.stringify(r[f])){ch[f]=want[f];any=true;}});
+    if(!any)continue;
+    syncing["m"+rid]=true;
+    try{await upd("residents/"+rid,ch);}finally{delete syncing["m"+rid];}
+  }
+}
+function schedule(){clearTimeout(schedT);schedT=setTimeout(async function(){if(!isMgr()||!allLoaded())return;await ensureNotices();await processRequests();await syncMirrors();},120);}
+
+/* ================= routing ================= */
+var MGR_PAGES=["overview","renewals","recerts","notices","ai","access"],RES_PAGES=["my","my-docs","my-notices"];
+function parseHash(){
+  var h=(location.hash||"").replace(/^#/,"");
+  if(h.indexOf("unit-")===0){R.page="unit";R.param=h.slice(5).toLowerCase();}
+  else if(MGR_PAGES.indexOf(h)>=0||RES_PAGES.indexOf(h)>=0){R.page=h;R.param=null;}
+  else{R.page="home";R.param=null;}
+}
+function go(h){if(location.hash==="#"+h)render(true);else location.hash=h;}
+function enterApp(){if(A.auth==="manager")go("overview");else if(A.auth==="resident")go("my");else render(true);}
+
+/* ================= landing ================= */
+function demoLoginCard(){
+  var res=[["2A","Ana Torres"],["4B","Jordan Lee"],["7A","Sam Rivera"],["9D","Morgan Ellis"],["12C","Priya Shah"]];
+  return '<div class="tiny muted" style="font-weight:600;text-transform:uppercase;letter-spacing:.5px">Try the live demo</div><h3 style="margin:4px 0 12px">Sign in with a demo account</h3>'+
+   '<div class="row"><button class="btn primary lg" data-act="demoLogin" data-role="manager">'+ic("shield")+'Sign in as Compliance Manager</button></div>'+
+   '<div class="row" style="margin-top:12px"><label class="small muted" for="demoRes">Or as a resident</label><select class="field" id="demoRes">'+res.map(function(r){return '<option value="'+r[0]+'">'+r[1]+' (Unit '+r[0]+')</option>';}).join("")+'</select><button class="btn" data-act="demoLogin" data-role="resident">Sign in as resident</button></div>'+
+   '<p class="tiny muted" style="margin:12px 0 0">Demo only: no password needed. All residents and data are fictional, and your changes are saved only in this browser.</p>';
+}
+function signinCard(){
+  var me=A.me,h='<div class="card signin">';
+  if(A.auth==="loading")h+='<div class="row"><div class="spinner" style="margin:0"></div><span class="muted">'+(DEMO?'Loading the demo…':'Checking your claude.ai sign-in…')+'</span></div>';
+  else if(A.auth==="signedOut"&&DEMO)h+=demoLoginCard();
+  else if(A.auth==="signedOut")h+='<div class="row">'+ic("key")+'<div><b>Sign in to claude.ai to continue</b><div class="small muted">CedarLoop uses your claude.ai account. Sign in, then reopen this page.</div></div></div>';
+  else{
+    var role=A.auth==="manager"?"Compliance Manager":A.auth==="resident"?"Resident · Unit "+esc(S.mine&&S.mine.unit):"No CedarLoop role yet";
+    h+='<div class="row between"><div class="me"><img src="'+esc(me.avatarUrl)+'" alt=""><div><div class="tiny muted">'+(DEMO?'Demo account':'Signed in with claude.ai')+'</div><b>'+esc(me.name||"You")+'</b><div class="small muted">'+role+'</div></div></div>'+
+      (A.auth==="noAccess"?'':'<div class="row"><button class="btn primary lg" data-act="enter">Continue to CedarLoop '+ic("chev")+'</button>'+(DEMO?'<button class="btn ghost sm" data-act="demoLogout">Switch account</button>':'')+'</div>')+'</div>';
+    if(A.auth==="noAccess")h+='<div class="banner blue" style="margin:14px 0 0">'+ic("shield")+'<span>Your account isn\'t linked to a unit yet. Ask your Compliance Manager to link you under Residents &amp; Access, then refresh.</span></div>';
+  }
+  return h+'</div>';
+}
+function landing(){
+  var cta=(A.auth==="manager"||A.auth==="resident")?'<button class="btn primary" data-act="enter">Open CedarLoop '+ic("chev")+'</button>':'<a class="btn primary" href="#signin" data-act="scrollSignin">'+(DEMO?'Try the demo':'Sign in')+'</a>';
+  var mockRows=[["2A","Ana Torres","60-Day Reminder",3,0],["7A","Sam Rivera","Overdue",3,0],["12C","Priya Shah","30-Day Reminder",2,1]].map(function(r){
+    return '<div class="mock-row"><span class="unitchip">'+r[0]+'</span><div><div class="nm">'+r[1]+'</div>'+progress(r[3],r[4],3)+'</div>'+badge(r[2])+'</div>';}).join("");
+  return '<div class="lp">'+
+  '<header class="lp-nav"><a class="logo" href="#home">'+LOGO+'<div>CedarLoop<small>Cedar Loop Apartments</small></div></a><div class="lp-links"><a class="l" href="#features" data-act="scrollTo" data-to="features">Features</a><a class="l" href="#how" data-act="scrollTo" data-to="how">How it works</a><a class="l" href="#privacy" data-act="scrollTo" data-to="privacy">Privacy</a>'+themeBtn()+cta+'</div></header>'+
+  '<section class="hero"><div class="hero-in"><div>'+
+   '<span class="eyebrow">'+ic("shield")+' Affordable housing compliance</span>'+
+   '<h1>Renewals and recertifications, <em>without the chase.</em></h1>'+
+   '<p class="lead">CedarLoop tracks every lease date and recertification document at Cedar Loop Apartments. It drafts reminders on time, and it shows residents exactly what\'s still needed.</p>'+
+   '<div id="signin">'+signinCard()+'</div>'+
+   '<div class="trust"><div>'+ic("check")+'Fixed, auditable rules</div><div>'+ic("check")+'Staff approve every file</div><div>'+ic("check")+'Residents see only their own</div></div>'+
+  '</div><div class="mock" aria-hidden="true"><div class="mock-top"><i></i><i></i><i></i></div>'+
+   '<div class="mock-stats"><div><b>5</b><span>files need attention</span></div><div><b>3</b><span>reminders due</span></div><div><b>1</b><span>overdue</span></div></div>'+mockRows+
+  '</div></div></section>'+
+  '<section class="section" id="features"><div class="kicker">Features</div><h2>Everything a compliance team juggles, in one loop</h2><p class="lead">Built around the work you already do: lease renewals, income recertifications, and the notices that connect them.</p><div class="features">'+
+   feat("calendar","c-blue","Renewal Tracker","Automatic 90, 60 and 30-day reminders. Draft notices are created once, and staff edit and approve them.")+
+   feat("clipboard","c-green","Recertification Checklist","Every document's status at a glance. Files move from Missing to Ready by fixed rules, and only you approve them.")+
+   feat("bell","c-orange","Smart flags","Overdue files, no-response leases and over-limit incomes are color-coded so nothing slips.")+
+   feat("sparkles","c-violet","AI Follow-Up","Ask Claude who needs a nudge this week, or have it draft a friendly reminder for you to review.")+
+  '</div></section>'+
+  '<section class="section" id="how" style="padding-top:20px"><div class="kicker">How it works</div><h2>Three steps, every month</h2><div class="steps">'+
+   '<div class="step"><div class="n">1</div><h3>Dates drive reminders</h3><p>CedarLoop watches each lease end date and recertification due date, calculated from today.</p></div>'+
+   '<div class="step"><div class="n">2</div><h3>Residents check things off</h3><p>Each resident signs in, sees their own checklist, and marks documents as submitted.</p></div>'+
+   '<div class="step"><div class="n">3</div><h3>Staff review and approve</h3><p>You receive documents, approve files and notices, and residents see the update right away.</p></div>'+
+  '</div></section>'+
+  '<section class="section" id="privacy" style="padding-top:20px"><div class="band"><div><h2>Private by design</h2><p>'+(DEMO?'Each account only receives the records it is allowed to see. A resident\'s session is limited to their own unit by the data layer, so it isn\'t just hidden on screen.':'Sign-in uses claude.ai accounts. The database itself keeps each resident to their own record, so it isn\'t just hidden on screen.')+'</p></div><ul>'+
+   '<li>'+ic("check")+'<span>Residents never see income, limits, drafts or other units</span></li><li>'+ic("check")+'<span>Only the Compliance Manager can approve a file</span></li><li>'+ic("check")+'<span>CedarLoop never decides eligibility</span></li></ul></div></section>'+
+  '<footer class="foot"><span>© CedarLoop · Cedar Loop Apartments is a fictional property. All residents and data are sample data.'+(DEMO?' Demo data is stored only in your browser.':'')+'</span><span>'+(DEMO?'<button class="btn ghost sm" data-act="demoReset">Reset demo data</button> ':'')+fmt(todayStr())+'</span></footer></div>';
+}
+function feat(icon,c,t,d){return '<div class="feature"><div class="ico '+c+'">'+ic(icon)+'</div><h3>'+t+'</h3><p>'+d+'</p></div>';}
+function themeBtn(){var d=document.documentElement.getAttribute("data-theme")==="dark";return '<button class="btn ghost sm" data-act="theme" aria-label="Switch to '+(d?"light":"dark")+' theme" title="'+(d?"Light":"Dark")+' theme">'+ic(d?"sun":"moon")+'<span class="tlabel">'+(d?"Light":"Dark")+'</span></button>';}
+
+/* ================= app shell ================= */
+function shell(navHtml,crumb,actions,body){
+  var me=A.me||{};
+  return '<div class="shell"><aside class="side"><a class="logo" href="#home">'+LOGO+'<div>CedarLoop<small>Cedar Loop Apartments</small></div></a><nav aria-label="Main">'+navHtml+'</nav>'+
+   '<div class="foot2">'+themeBtn()+'<div class="mechip"><img src="'+esc(me.avatarUrl||"")+'" alt=""><div><b>'+esc(me.name||"You")+'</b><span>'+(isMgr()?(preview?"Previewing resident":"Compliance Manager"):"Resident · Unit "+esc(S.mine&&S.mine.unit))+'</span></div></div>'+
+   (DEMO?'<button class="btn ghost sm" data-act="demoLogout">'+ic("out")+'<span class="tlabel">Sign out</span></button>'+(isMgr()?'<button class="btn ghost sm" data-act="demoReset">'+ic("clock")+'<span class="tlabel">Reset demo data</span></button>':''):'<a class="btn ghost sm" href="#home">'+ic("out")+'<span class="tlabel">Back to home</span></a>')+'</div></aside>'+
+   '<div class="main"><div class="topbar"><div class="crumbs">'+crumb+'</div><div class="row">'+(actions||"")+'</div></div><div class="content" id="content">'+body+'</div></div></div>';
+}
+function navItem(h,icon,label,cnt){var on=R.page===h||(R.page==="unit"&&h==="overview");return '<a href="#'+h+'" class="'+(on?"on":"")+'">'+ic(icon)+'<span>'+label+'</span>'+(cnt?'<span class="cnt">'+cnt+'</span>':'')+'</a>';}
+function mgrNav(){
+  var us=unitList(),att=0,drafts=0,fu=0;us.forEach(function(u){if(info(u).attention)att++;});
+  Object.keys(S.notices).forEach(function(k){var n=S.notices[k];if(!editable(n))return;if(isRenewal(n))drafts++;else fu++;});
+  return '<div class="grp">Workspace</div>'+navItem("overview","grid","Dashboard")+navItem("renewals","calendar","Renewal Tracker",drafts)+navItem("recerts","clipboard","Recertification Checklist",att)+navItem("notices","mail","Notices")+
+   '<div class="grp">Assist</div>'+navItem("ai","sparkles","AI Follow-Up",fu)+(DEMO?'':'<div class="grp">Admin</div>'+navItem("access","users","Residents & Access"));
+}
+function resNav(){return '<div class="grp">My home</div>'+navItem("my","home","Home")+navItem("my-docs","clipboard","My Documents")+navItem("my-notices","bell","My Notices");}
+function previewSelect(){
+  return '<label class="row small muted" style="gap:6px">'+ic("eye")+'<select class="field" id="previewSel" aria-label="Preview resident view"><option value="">Preview as resident…</option>'+
+   unitList().map(function(u){return '<option value="'+esc(u.unit)+'"'+(preview===u.unit?" selected":"")+'>'+esc(u.resident)+' ('+esc(u.unit)+')</option>';}).join("")+'</select></label>';
+}
+
+/* ================= manager views ================= */
+function statCard(href,icon,c,n,label){return '<a class="stat" href="#'+href+'"><div class="ico '+c+'">'+ic(icon)+'</div><div><b>'+n+'</b><span>'+label+'</span></div></a>';}
+function matchesFilter(u,i){
+  var qq=ui.q.trim().toLowerCase();
+  if(qq&&(u.unit.toLowerCase().indexOf(qq)<0&&String(u.resident).toLowerCase().indexOf(qq)<0))return false;
+  switch(ui.filter){case "attention":return i.attention;case "overdue":return i.overdue;case "reminders":return !!i.reminder;case "income":return i.over;case "noresp":return i.noResp;default:return true;}
+}
+function unitTable(){
+  var rows=unitList().map(function(u){return [u,info(u)];}).filter(function(x){return matchesFilter(x[0],x[1]);});
+  if(!rows.length)return '<div class="tbl"><div class="empty">'+ic("search")+'<div>No units match. Try a different search or filter.</div></div></div>';
+  var h='<div class="tbl"><table><thead><tr><th>Unit</th><th>Resident</th><th>Lease ends</th><th>Days until lease ends</th><th>Recert. due</th><th>Days until due</th><th>Documents</th><th>File status &amp; flags</th></tr></thead><tbody>';
+  rows.forEach(function(x){var u=x[0],i=x[1];
+    h+='<tr class="click" data-href="#unit-'+esc(slug(u.unit))+'"><td><a class="unitchip" href="#unit-'+esc(slug(u.unit))+'">'+esc(u.unit)+'</a></td><td class="who">'+esc(u.resident)+'</td><td class="nw">'+fmt(u.leaseEnd)+'</td><td>'+daysHtml(i.leaseDays,30)+'</td><td class="nw">'+fmt(i.due)+'</td><td>'+daysHtml(i.dueDays,14)+'</td><td>'+progress(i.rec,i.sub,i.total)+'</td><td class="stk">'+badge(i.fileStatus)+flags(i)+'</td></tr>';});
+  return h+'</tbody></table></div>';
+}
+function viewOverview(){
+  var us=unitList(),is=us.map(info);
+  var att=is.filter(function(i){return i.attention;}).length,rem=is.filter(function(i){return i.reminder;}).length,od=is.filter(function(i){return i.overdue;}).length;
+  var drafts=Object.keys(S.notices).filter(function(k){return editable(S.notices[k]);}).length;
+  var cnt=function(f){var o=ui.filter;ui.filter=f;var n=us.filter(function(u,k){return matchesFilter(u,is[k]);}).length;ui.filter=o;return n;};
+  var chips=[["all","All units"],["attention","Needs attention"],["overdue","Overdue"],["reminders","Renewal reminders"],["noresp","No response"],["income","Over income"]];
+  var h='<div class="rolebox"><div class="ri">'+ic("shield")+'</div><div><span class="badge nodot">Signed in as</span><h1>'+MANAGER+'</h1><p>'+greet()+', '+esc(first(A.me&&A.me.name)||"there")+'. You can see every unit. Dates are calculated from today, '+fmt(todayStr())+'.</p></div></div>';
+  h+=att?'<div class="headline">'+ic("alert")+'<span>'+att+' file'+(att===1?' needs':'s need')+' attention</span></div>':'<div class="headline ok">'+ic("check")+'<span>All files are up to date</span></div>';
+  h+='<div class="stats">'+statCard("recerts","clipboard","c-red",att,"files need attention")+statCard("renewals","calendar","c-blue",rem,"leases in a reminder window")+statCard("recerts","clock","c-orange",od,"recertifications overdue")+statCard("notices","mail","c-yellow",drafts,"notices waiting for review")+'</div>';
+  h+='<div class="toolbar"><div class="search">'+ic("search")+'<input class="field" id="q" type="search" placeholder="Search by unit or resident…" value="'+esc(ui.q)+'" aria-label="Search units"></div><div class="chips" role="group" aria-label="Filter">'+
+    chips.map(function(c){return '<button class="chip'+(ui.filter===c[0]?" on":"")+'" data-act="filter" data-f="'+c[0]+'">'+c[1]+'<span class="n">'+cnt(c[0])+'</span></button>';}).join("")+'</div></div>';
+  h+='<div id="tblwrap">'+unitTable()+'</div>';
+  h+='<div class="legend small muted"><span style="margin-right:4px">Color key:</span>'+badge("Overdue")+badge("No Response")+badge("30-Day Reminder")+badge("60-Day Reminder")+badge("90-Day Reminder")+badge("Over Income Limit – Staff to review")+badge("Approved by Staff")+'</div>';
+  return h;
+}
+function docActions(d){
+  var b="";
+  if(d.status!=="Received by Staff")b+='<button class="btn primary sm" data-act="doc" data-id="'+esc(d.id)+'" data-to="Received by Staff">'+ic("check")+'Mark received</button> ';
+  if(d.status!=="Requested")b+='<button class="btn sm" data-act="doc" data-id="'+esc(d.id)+'" data-to="Requested">Send back</button>';
+  return b;
+}
+function docDot(st){var c=st==="Received by Staff"?"c-green":st==="Submitted by Resident"?"c-yellow":"c-red";var i=st==="Received by Staff"?"check":st==="Submitted by Resident"?"clock":"file";return '<span class="dot '+c+'">'+ic(i)+'</span>';}
+function noticeCard(n,showUnit){
+  return '<div class="notice"><div class="row between"><div class="row" style="gap:6px">'+(showUnit?'<span class="unitchip">'+esc(n.unit)+'</span>':'')+badge(n.type,"c-blue nodot")+badge(n.status)+'</div><span class="tiny faint">Created '+fmt(n.dateCreated)+(n.dateApproved?' · Approved '+fmt(n.dateApproved)+' by '+esc(n.approvedBy):'')+'</span></div>'+(n.residentQuestion?'<div class="quote" style="margin-top:10px"><span class="tiny faint">Resident asked</span>'+esc(n.residentQuestion)+'</div>':'')+'<p>'+esc(n.message)+'</p>'+(n.staffNote?'<p class="small muted">'+ic("file")+' Staff note: '+esc(n.staffNote)+'</p>':'')+'</div>';
+}
+function draftEditor(n){
+  var u=S.units[slug(n.unit)]||{},nsr=n.status==="Needs Staff Review",busy=!!ui.busy;
+  return '<div class="notice'+(nsr?' nsr':'')+'"><div class="row between" style="margin-bottom:10px"><div class="row" style="gap:6px"><a class="unitchip" href="#unit-'+esc(slug(n.unit))+'">'+esc(n.unit)+'</a><b>'+esc(u.resident||"")+'</b>'+badge(n.type,"c-blue nodot")+badge(n.status)+(n.source?'<span class="tiny faint">'+esc(n.source)+'</span>':'')+'</div><span class="tiny faint">Created '+fmt(n.dateCreated)+'</span></div>'+
+   (n.residentQuestion?'<div class="quote"><span class="tiny faint">Resident asked</span>'+esc(n.residentQuestion)+'</div>':'')+
+   (nsr?'<div class="banner" style="margin:0 0 10px">'+ic("alert")+'<span>'+esc(n.staffNote||"Staff must decide.")+(n.message?'':' Claude did not write a reply. If you want to answer, write your own message below.')+'</span></div>':'')+
+   '<textarea id="ta-'+esc(n.id)+'-message" data-id="'+esc(n.id)+'" data-field="message" placeholder="'+(nsr?'Optional: write your own reply to the resident…':'Message to the resident')+'" aria-label="Message for unit '+esc(n.unit)+'">'+esc(n.message)+'</textarea>'+
+   '<input class="field" style="width:100%;margin-top:8px" id="ta-'+esc(n.id)+'-staffNote" placeholder="Staff note (never shown to the resident)" data-id="'+esc(n.id)+'" data-field="staffNote" value="'+esc(n.staffNote||"")+'" aria-label="Staff note">'+
+   '<div class="row" style="margin-top:10px"><button class="btn primary" data-act="approveNotice" data-id="'+esc(n.id)+'">'+ic("check")+'Approve</button>'+(isRenewal(n)?'':'<button class="btn ghost sm" data-act="delNotice" data-id="'+esc(n.id)+'">'+ic("x")+'Delete draft</button>')+
+   '<span class="small muted">'+(isRenewal(n)?'Approving shares it with the resident and sets renewal status to Notice Sent if it was Not Started.':'Approving shares it with the resident. Nothing is sent until you approve.')+'</span></div></div>';
+}
+function noticeBlock(n){return editable(n)?draftEditor(n):noticeCard(n);}
+function viewUnit(code){
+  var u=S.units[slug(code)];
+  if(!u)return '<a class="back" href="#overview">'+ic("left")+'Dashboard</a><div class="card empty">Unit not found.</div>';
+  var i=info(u),ns=noticesOf(u.unit);
+  var h='<a class="back" href="#overview">'+ic("left")+'Back to dashboard</a><div class="unithead"><div class="avatar">'+esc(initials(u.resident))+'</div><div><h1 style="margin:0">'+esc(u.resident)+'</h1><div class="row" style="gap:6px;margin-top:4px"><span class="unitchip">'+esc(u.unit)+'</span>'+badge(i.fileStatus)+flags(i)+'</div></div></div>';
+  h+='<div class="grid2"><div class="card"><h3 class="row">'+ic("home")+'Lease</h3><div class="grid3" style="margin-top:14px"><div class="kv"><div class="k">Household</div><div class="v">'+esc(u.household)+'</div></div><div class="kv"><div class="k">Lease start</div><div class="v">'+fmt(u.leaseStart)+'</div></div><div class="kv"><div class="k">Lease end</div><div class="v">'+fmt(u.leaseEnd)+'</div></div></div>'+
+   '<div class="row between" style="margin-top:16px"><div class="kv"><div class="k">Days left</div><div class="v">'+daysHtml(i.leaseDays,30)+'</div></div><label class="small muted">Renewal status<br><select class="field" data-act="renewal" data-code="'+esc(u.unit)+'">'+STATUS_RENEWAL.map(function(s){return '<option'+(s===u.renewalStatus?" selected":"")+'>'+s+'</option>';}).join("")+'</select></label></div></div>';
+  h+='<div class="card"><h3 class="row">'+ic("dollar")+'Income</h3><div class="grid3" style="margin-top:14px"><div class="kv"><div class="k">Reported</div><div class="v">'+money(i.income)+'</div></div><div class="kv"><div class="k">Limit</div><div class="v">'+money(i.limit)+'</div></div><div class="kv"><div class="k">Review</div><div class="v">'+badge("Staff to confirm","c-yellow")+'</div></div></div>'+
+   (i.over?'<div style="margin-top:10px">'+badge("Over Income Limit – Staff to review")+'</div>':'')+'<p class="small muted" style="margin:12px 0 0">CedarLoop does not decide eligibility. Staff confirm these figures.</p></div></div>';
+  h+='<h2>Recertification documents</h2><div class="card"><div class="row between" style="margin-bottom:6px"><div class="row">'+badge(i.fileStatus)+'<span class="small muted">Due '+fmt(i.due)+' · '+daysHtml(i.dueDays,14)+'</span></div><div style="min-width:220px">'+progress(i.rec,i.sub,i.total)+'</div></div>';
+  i.docs.forEach(function(d){h+='<div class="docline">'+docDot(d.status)+'<span class="dn">'+esc(d.name)+'</span>'+badge(d.status)+'<span class="row" style="gap:6px">'+docActions(d)+'</span></div>';});
+  if(i.fileStatus==="Ready for Staff Review")h+='<div class="row" style="margin-top:12px"><button class="btn primary" data-act="approveFile" data-code="'+esc(u.unit)+'">'+ic("shield")+'Approve File</button><span class="small muted">All documents received.</span></div>';
+  if(i.approved)h+='<p class="small" style="margin:12px 0 0;color:var(--green)">'+ic("check")+' Approved by '+esc(i.approvedBy||MANAGER)+(i.approvedAt?' on '+fmt(i.approvedAt):'')+'</p>';
+  var fus=ns.filter(function(n){return !isRenewal(n);}),rns=ns.filter(isRenewal);
+  h+='</div><h2 class="row between"><span>Follow-up notices</span>'+(i.fileStatus==="Missing Documents"?'<a class="btn sm" href="#ai">'+ic("sparkles")+'Draft a follow-up</a>':'')+'</h2>'+(fus.length?fus.map(noticeBlock).join(""):'<div class="card empty">'+ic("inbox")+'<div>No follow-up notices for this unit yet.</div></div>');
+  h+='<h2>Renewal notices</h2>'+(rns.length?rns.map(noticeBlock).join(""):'<div class="card empty">'+ic("inbox")+'<div>No renewal notices for this unit yet.</div></div>');
+  return h;
+}
+function viewRenewals(){
+  var us=unitList().slice().sort(function(a,b){return utc(a.leaseEnd)-utc(b.leaseEnd);});
+  var cnt={90:0,60:0,30:0};us.forEach(function(u){var w=info(u).win;if(w)cnt[w]++;});
+  var h='<h1>Renewal Tracker</h1><p class="muted" style="margin:0 0 18px">Reminders follow a fixed rule based on each lease end date. Each reminder creates one draft notice, never two.</p>';
+  h+='<div class="windows"><div class="win c-blue"><b>'+cnt[90]+'</b><span>90-Day Reminder · 61–90 days</span></div><div class="win c-orange"><b>'+cnt[60]+'</b><span>60-Day Reminder · 31–60 days</span></div><div class="win c-yellow"><b>'+cnt[30]+'</b><span>30-Day Reminder · 30 days or less</span></div></div>';
+  h+='<div class="tbl"><table><thead><tr><th>Unit</th><th>Resident</th><th>Lease ends</th><th>Days left</th><th>Reminder</th><th>Renewal status</th></tr></thead><tbody>';
+  us.forEach(function(u){var i=info(u);
+    h+='<tr><td><a class="unitchip" href="#unit-'+esc(slug(u.unit))+'">'+esc(u.unit)+'</a></td><td class="who">'+esc(u.resident)+'</td><td class="nw">'+fmt(u.leaseEnd)+'</td><td>'+daysHtml(i.leaseDays,30)+'</td><td>'+(i.reminder?badge(i.reminder):'<span class="faint">—</span>')+(i.noResp?badge("No Response"):"")+'</td><td><select class="field" data-act="renewal" data-code="'+esc(u.unit)+'" aria-label="Renewal status for unit '+esc(u.unit)+'">'+STATUS_RENEWAL.map(function(s){return '<option'+(s===u.renewalStatus?" selected":"")+'>'+s+'</option>';}).join("")+'</select></td></tr>';});
+  h+='</tbody></table></div>';
+  var drafts=Object.keys(S.notices).map(function(k){return Object.assign({id:k},S.notices[k]);}).filter(function(n){return isRenewal(n)&&n.status==="Draft";}).sort(function(a,b){var ua=S.units[slug(a.unit)],ub=S.units[slug(b.unit)];return utc(ua?ua.leaseEnd:"2100-01-01")-utc(ub?ub.leaseEnd:"2100-01-01");});
+  h+='<h2>Draft renewal notices <span class="badge c-yellow">'+drafts.length+'</span></h2>';
+  h+=drafts.length?drafts.map(draftEditor).join(""):'<div class="card empty">'+ic("check")+'<div>No drafts waiting. You\'re all caught up.</div></div>';
+  return h;
+}
+function viewRecerts(){
+  var us=unitList(),is={};us.forEach(function(u){is[u.unit]=info(u);});
+  var chips=[["all","All"],["Missing Documents","Missing Documents"],["Waiting on Staff","Waiting on Staff"],["Ready for Staff Review","Ready for Staff Review"],["Approved by Staff","Approved"]];
+  var h='<h1>Recertification Checklist</h1><p class="muted" style="margin:0 0 16px">File status follows fixed rules. Only the Compliance Manager can approve a file, and nothing is ever approved automatically. Flags are for staff review only. CedarLoop never decides eligibility.</p>';
+  h+='<div class="chips" style="margin-bottom:16px">'+chips.map(function(c){var n=c[0]==="all"?us.length:us.filter(function(u){return is[u.unit].fileStatus===c[0];}).length;return '<button class="chip'+(ui.rf===c[0]?" on":"")+'" data-act="rf" data-f="'+esc(c[0])+'">'+c[1]+'<span class="n">'+n+'</span></button>';}).join("")+'</div>';
+  var list=us.filter(function(u){return ui.rf==="all"||is[u.unit].fileStatus===ui.rf;});
+  if(!list.length)h+='<div class="card empty">No files in this group.</div>';
+  list.forEach(function(u){var i=is[u.unit];
+    h+='<div class="card" style="margin-bottom:14px"><div class="row between"><div class="row"><a class="unitchip" href="#unit-'+esc(slug(u.unit))+'">'+esc(u.unit)+'</a><h3>'+esc(u.resident)+'</h3></div><div class="row" style="gap:4px">'+badge(i.fileStatus)+(i.overdue?badge("Overdue"):"")+(i.over?badge("Over Income Limit – Staff to review"):"")+'</div></div>'+
+    '<div class="row between" style="margin:10px 0 4px"><span class="small muted">Due '+fmt(i.due)+' · '+daysHtml(i.dueDays,14)+' · Income '+money(i.income)+' vs limit '+money(i.limit)+' <b>(Staff to confirm)</b></span><div style="min-width:220px">'+progress(i.rec,i.sub,i.total)+'</div></div>';
+    i.docs.forEach(function(d){h+='<div class="docline">'+docDot(d.status)+'<span class="dn">'+esc(d.name)+'</span>'+badge(d.status)+'<span class="row" style="gap:6px">'+docActions(d)+'</span></div>';});
+    if(i.fileStatus==="Ready for Staff Review")h+='<div class="row" style="margin-top:12px"><button class="btn primary" data-act="approveFile" data-code="'+esc(u.unit)+'">'+ic("shield")+'Approve File</button><span class="small muted">All documents received. Waiting for your approval.</span></div>';
+    if(i.approved)h+='<p class="small" style="margin:12px 0 0;color:var(--green)">'+ic("check")+' Approved by '+esc(i.approvedBy||MANAGER)+(i.approvedAt?' on '+fmt(i.approvedAt):'')+'</p>';
+    h+='</div>';});
+  return h;
+}
+function viewNotices(){
+  var all=Object.keys(S.notices).map(function(k){return Object.assign({id:k},S.notices[k]);}).sort(function(a,b){return -byCreated(a,b);});
+  var chips=[["all","All"],["Draft","Drafts"],["Needs Staff Review","Needs Staff Review"],["Approved","Approved"]];
+  var h='<h1>Notices</h1><p class="muted" style="margin:0 0 16px">Every notice CedarLoop has created. Edit and approve any draft right here. Residents only ever see approved notices. Drafts and Needs Staff Review notices never reach them.</p>';
+  h+='<div class="chips" style="margin-bottom:16px">'+chips.map(function(c){var n=c[0]==="all"?all.length:all.filter(function(x){return x.status===c[0];}).length;return '<button class="chip'+(ui.nf===c[0]?" on":"")+'" data-act="nf" data-f="'+esc(c[0])+'">'+c[1]+'<span class="n">'+n+'</span></button>';}).join("")+'</div>';
+  var list=all.filter(function(n){return ui.nf==="all"||n.status===ui.nf;});
+  h+=list.length?list.map(noticeBlock).join(""):'<div class="card empty">'+ic("inbox")+'<div>No notices here yet.</div></div>';
+  return h;
+}
+function mdLite(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");}
+function viewAI(){
+  var T=todayStr(),busy=ui.busy,noAI=!A.sample;
+  var h='<div class="aihead" style="margin-bottom:18px"><div class="ico c-violet">'+ic("sparkles")+'</div><div><h1>AI Follow-Up</h1><p class="muted" style="margin:0">Claude drafts follow-ups and replies. Every draft waits for your approval, and residents only see what you approve. Claude never discusses eligibility or income.</p></div></div>';
+  if(noAI)h+='<div class="banner">'+ic("alert")+'Claude isn\'t available in this view, so drafting is turned off.</div>';
+  var miss=unitList().filter(function(u){return info(u).fileStatus==="Missing Documents";});
+  h+='<h2 class="row">'+ic("file")+'Residents with missing documents <span class="badge c-red">'+miss.length+'</span></h2>';
+  if(!miss.length)h+='<div class="card empty">'+ic("check")+'<div>No files are missing documents right now.</div></div>';
+  else{
+    h+='<div class="tbl"><table><thead><tr><th>Unit</th><th>Resident</th><th>Documents still requested</th><th>Recert. due</th><th>Latest follow-up</th><th></th></tr></thead><tbody>';
+    miss.forEach(function(u){var i=info(u),req=i.docs.filter(function(d){return d.status==="Requested";});
+      var fl=noticesOf(u.unit).filter(function(n){return !isRenewal(n);}),last=fl[fl.length-1];
+      var mine=busy==="fu-"+u.unit;
+      h+='<tr><td><a class="unitchip" href="#unit-'+esc(slug(u.unit))+'">'+esc(u.unit)+'</a></td><td class="who">'+esc(u.resident)+'</td><td class="misslist">'+req.map(function(d){return badge(d.name,"c-red");}).join("")+'</td><td class="nw">'+fmt(i.due)+'<br>'+daysHtml(i.dueDays,14)+'</td><td>'+(last?badge(last.status)+'<div class="tiny faint">'+fmt(last.dateCreated)+'</div>':'<span class="faint small">None yet</span>')+'</td>'+
+       '<td><button class="btn primary sm" data-act="draftFU" data-code="'+esc(u.unit)+'"'+(busy||noAI?' disabled':'')+'>'+(mine?'<span class="spin-sm"></span>Drafting…':ic("sparkles")+'Draft Follow-Up with Claude')+'</button></td></tr>';});
+    h+='</tbody></table></div>';
+  }
+  h+='<h2 class="row">'+ic("mail")+'Resident Question</h2><div class="card"><p class="small muted" style="margin:0 0 12px">Pick a unit and paste a message from the resident. Claude drafts a reply for you to review. If they ask about eligibility, income, or whether they can stay, Claude won\'t answer. The notice is saved as <b>Needs Staff Review</b> and no reply is created.</p>'+
+   '<div class="row" style="margin-bottom:10px"><label class="small muted" for="rqunit">Unit</label><select class="field" id="rqunit">'+unitList().map(function(u){return '<option value="'+esc(u.unit)+'"'+(ui.rqUnit===u.unit?" selected":"")+'>Unit '+esc(u.unit)+' · '+esc(u.resident)+'</option>';}).join("")+'</select></div>'+
+   '<textarea id="rq" placeholder="Paste the resident\'s message here…" aria-label="Resident message">'+esc(ui.rq)+'</textarea>'+
+   '<div class="row" style="margin-top:10px"><button class="btn primary" data-act="draftReply"'+(busy||noAI?' disabled':'')+'>'+(busy==="rq"?'<span class="spin-sm"></span>Drafting…':ic("sparkles")+'Draft Reply with Claude')+'</button></div></div>';
+  var fd=Object.keys(S.notices).map(function(k){return Object.assign({id:k},S.notices[k]);}).filter(function(n){return !isRenewal(n)&&editable(n);}).sort(function(a,b){return -byCreated(a,b);});
+  h+='<h2 class="row">'+ic("inbox")+'Waiting for your review <span class="badge c-yellow">'+fd.length+'</span></h2>';
+  h+=fd.length?fd.map(draftEditor).join(""):'<div class="card empty">'+ic("check")+'<div>No follow-up drafts waiting.</div></div>';
+  h+='<h2 class="row between"><span class="row">'+ic("sparkles")+'Ask Claude</span>'+(chat.length?'<button class="btn sm" data-act="clearChat">New chat</button>':'')+'</h2>';
+  h+='<div class="chatwrap"><div id="chatlog" aria-live="polite">';
+  if(!chat.length){
+    h+='<div class="empty" style="margin:auto">'+ic("sparkles")+'<div style="font-weight:600;color:var(--text)">Ask anything about today\'s follow-ups</div><div class="small">Claude sees today\'s unit data. It never decides eligibility.</div></div><div class="suggest">'+
+     ["Who needs a follow-up this week?","Summarize overdue and flagged files","Which leases are in a reminder window?"].map(function(x){return '<button class="chip" data-act="ask" data-q="'+esc(x)+'">'+esc(x)+'</button>';}).join("")+'</div>';
+  }else chat.forEach(function(m,k){h+='<div class="msg '+(m.role==="user"?"u":"a")+'"'+(m.role==="assistant"?' data-m="'+k+'"':'')+'>'+(m.role==="assistant"?mdLite(m.content):esc(m.content))+'</div>';});
+  h+='</div><div class="chatbar"><input class="field" type="text" id="chatin" placeholder="Ask about renewals, documents or notices…" aria-label="Message" value="'+esc(aiDraft)+'"><button class="btn primary" id="chatsend"'+(aiBusy||noAI?' disabled':'')+'>'+ic("send")+'Send</button></div></div>';
+  return h;
+}
+function viewAccess(){
+  var us=unitList(),byUnit={};
+  Object.keys(S.residents).forEach(function(id){var r=S.residents[id];if(r){(byUnit[r.unit]=byUnit[r.unit]||[]).push(id);}});
+  var h='<h1>Residents &amp; Access</h1><p class="muted" style="margin:0 0 18px">People sign in with their claude.ai account. You decide what each person can see.</p>';
+  h+='<div class="grid2"><div class="card"><h3 class="row">'+ic("shield")+'How roles work</h3><ul class="small" style="padding-left:18px;margin:10px 0 0;line-height:1.7">'+
+    '<li><b>Compliance Manager:</b> you, plus anyone you give <b>Editor</b> access from the Share menu. Managers see every unit.</li>'+
+    '<li><b>Resident:</b> a person you link to a unit below. Share the page with them as a <b>Contributor</b>. They see only their own unit.</li>'+
+    '<li>The database enforces this. A resident\'s account can only read their own record.</li>'+
+    '<li>Residents must be members of your claude.ai organization, because outside guests can view but can\'t mark documents as submitted.</li></ul></div>'+
+   '<div class="card"><h3 class="row">'+ic("link")+'Link a person to a unit</h3><div class="row" style="margin-top:12px"><select class="field" id="punit" aria-label="Unit">'+us.map(function(u){return '<option value="'+esc(u.unit)+'"'+(ui.punit===u.unit?" selected":"")+'>Unit '+esc(u.unit)+' · '+esc(u.resident)+'</option>';}).join("")+'</select></div>'+
+   '<div class="search" style="max-width:none;margin-top:10px">'+ic("search")+'<input class="field" id="pq" type="search" placeholder="Search people in your organization…" value="'+esc(ui.pq)+'" aria-label="Search people"></div><div class="people" id="presults"></div></div></div>';
+  h+='<h2>Linked accounts</h2><div class="tbl"><table><thead><tr><th>Unit</th><th>Resident on file</th><th>Linked claude.ai accounts</th><th></th></tr></thead><tbody>';
+  us.forEach(function(u){var ids=byUnit[u.unit]||[];
+    h+='<tr><td><span class="unitchip">'+esc(u.unit)+'</span></td><td class="who">'+esc(u.resident)+'</td><td>'+(ids.length?ids.map(function(id){return '<div class="row" style="gap:8px;margin:2px 0"><img data-av="'+esc(id)+'" style="width:24px;height:24px;border-radius:50%" alt=""><span data-uid="'+esc(id)+'">Someone</span><button class="btn ghost sm" data-act="unlink" data-id="'+esc(id)+'" aria-label="Unlink">'+ic("x")+'</button></div>';}).join(""):'<span class="faint small">Not linked yet</span>')+'</td>'+
+    '<td><button class="btn sm" data-act="previewUnit" data-code="'+esc(u.unit)+'">'+ic("eye")+'Preview</button></td></tr>';});
+  return h+'</tbody></table></div>';
+}
+
+/* ================= resident views ================= */
+function resModel(){
+  if(preview){var u=S.units[slug(preview)];if(!u)return null;var i=info(u);
+    return {unit:u.unit,resident:u.resident,leaseEnd:u.leaseEnd,due:i.due,docs:i.docs.map(function(d){return {id:d.id,name:d.name,status:d.status};}),
+      notices:noticesOf(u.unit).filter(function(n){return n.status==="Approved";})};}
+  var m=S.mine;if(!m)return null;var req={};(m.requests||[]).forEach(function(id){req[id]=1;});
+  return {unit:m.unit,resident:m.resident,leaseEnd:m.leaseEnd,due:m.due,docs:(m.docs||[]).map(function(d){return {id:d.id,name:d.name,status:(d.status==="Requested"&&req[d.id])?"Submitted by Resident":d.status};}),notices:(m.notices||[]).slice()};
+}
+function resItem(d){
+  var st=d.status,done=st==="Received by Staff",wait=st==="Submitted by Resident";
+  return '<div class="item'+(done?" done":"")+'"><span class="box'+(done?" ok":wait?" wait":"")+'">'+(done?ic("check"):wait?ic("clock"):"")+'</span><div style="flex:1"><div class="t">'+esc(d.name)+'</div><div class="s">'+(done?"Received by the office. You're all set.":wait?"Submitted. The office is reviewing it.":"Still needed. Bring or send it to the office, then mark it here.")+'</div></div>'+
+   (st==="Requested"?'<button class="btn primary sm" data-act="resSubmit" data-id="'+esc(d.id)+'">'+ic("check")+'Mark as Submitted</button>':badge(done?"Received":"Submitted",done?"c-green":"c-yellow"))+'</div>';
+}
+function viewMy(page){
+  var m=resModel();
+  if(!m)return '<div class="card empty">Loading your home…</div>';
+  var T=todayStr(),rec=m.docs.filter(function(d){return d.status==="Received by Staff";}).length,sub=m.docs.filter(function(d){return d.status==="Submitted by Resident";}).length,need=m.docs.filter(function(d){return d.status==="Requested";}).length;
+  var pct=m.docs.length?Math.round(rec/m.docs.length*100):0,pq=m.docs.length?Math.round((rec+sub)/m.docs.length*100):0;
+  var subTxt=sub?" · "+sub+" waiting for the office":"";
+  var pb=preview?'<div class="banner blue">'+ic("eye")+'<span style="flex:1">You\'re previewing what <b>'+esc(m.resident)+'</b> sees. Their real view looks exactly like this.</span><button class="btn sm" data-act="exitPreview">Exit preview</button></div>':'';
+  if(page==="my-docs")return pb+'<h1>My Documents</h1><p class="muted" style="margin:0 0 16px">Your recertification is due <b>'+fmt(m.due)+'</b> ('+daysTxt(m.due?diff(T,m.due):null)+'). Here\'s your checklist.</p><div class="card" style="margin-bottom:14px">'+progress(rec,sub,m.docs.length,rec+" of "+m.docs.length+" received"+subTxt)+'</div><div class="checklist">'+m.docs.map(resItem).join("")+'</div>';
+  if(page==="my-notices")return pb+'<h1>My Notices</h1><p class="muted" style="margin:0 0 16px">Messages from the Cedar Loop office.</p>'+(m.notices.length?m.notices.map(function(n){return '<div class="notice"><div class="row between">'+badge(n.type,"c-blue nodot")+'<span class="tiny faint">'+fmt(n.dateApproved)+'</span></div><p>'+esc(n.message)+'</p></div>';}).join(""):'<div class="card empty">'+ic("inbox")+'<div>No notices right now.</div></div>');
+  var msg=need?"You have "+need+" document"+(need===1?"":"s")+" left for your recertification. You're almost there.":sub?"Thanks! You've sent everything. The office is still reviewing "+sub+" document"+(sub===1?"":"s")+", so your file isn't complete yet.":"The office has received all your documents. Thank you for staying on top of it!";
+  var h=pb+'<div class="welcome"><div><div class="tiny" style="opacity:.85;font-weight:600;letter-spacing:.5px;text-transform:uppercase">Unit '+esc(m.unit)+' · Cedar Loop Apartments</div><h1>Welcome home, '+esc(first(m.resident))+'</h1><p>'+msg+'</p></div><div class="ring" style="--p:'+pct+';--q:'+pq+'" title="'+rec+' received by the office'+esc(subTxt)+'"><div><div><b>'+rec+'/'+m.docs.length+'</b><span>received</span></div></div></div></div>';
+  h+='<div class="grid2" style="margin-bottom:6px"><div class="card"><div class="row">'+ic("calendar")+'<div class="kv"><div class="k">Lease ends</div><div class="v">'+fmt(m.leaseEnd)+'</div><div class="small muted">'+daysTxt(m.leaseEnd?diff(T,m.leaseEnd):null)+' from today</div></div></div></div>'+
+   '<div class="card"><div class="row">'+ic("clipboard")+'<div class="kv"><div class="k">Recertification due</div><div class="v">'+fmt(m.due)+'</div><div class="small muted">'+daysTxt(m.due?diff(T,m.due):null)+(m.due&&diff(T,m.due)>=0?' from today':'')+'</div></div></div></div></div>';
+  h+='<h2>Your checklist</h2><div class="checklist">'+m.docs.map(resItem).join("")+'</div>';
+  h+='<h2>Latest from the office</h2>'+(m.notices.length?m.notices.slice(-2).reverse().map(function(n){return '<div class="notice"><div class="row between">'+badge(n.type,"c-blue nodot")+'<span class="tiny faint">'+fmt(n.dateApproved)+'</span></div><p>'+esc(n.message)+'</p></div>';}).join(""):'<div class="card empty">'+ic("inbox")+'<div>No notices right now. We\'ll post updates here.</div></div>');
+  return h;
+}
+
+/* ================= render ================= */
+function render(force){
+  var a=document.activeElement;
+  if(!force&&a&&a.tagName==="TEXTAREA"&&a.id!=="rq"){pendingRender=true;return;}
+  if(!force&&a&&a.getAttribute&&a.getAttribute("data-field")){pendingRender=true;return;}
+  pendingRender=false;
+  var fid=a&&a.id,ss=null;try{ss=a&&a.selectionStart;}catch(e){}
+  var root=document.getElementById("root"),h;
+  var inApp=R.page!=="home";
+  if(inApp&&(A.auth==="loading"||A.auth==="signedOut"||A.auth==="noAccess")){inApp=false;}
+  if(!inApp){h=landing();}
+  else if(isMgr()&&preview){
+    if(RES_PAGES.indexOf(R.page)<0){R.page="my";}
+    h=shell(resNav(),'<b>Resident preview</b> · '+esc(preview),previewSelect(),viewMy(R.page));
+  }else if(isMgr()){
+    if(RES_PAGES.indexOf(R.page)>=0)R.page="overview";
+    if(!loaded.units||!loaded.docs){h=shell(mgrNav(),'<b>Loading</b>',"",'<div class="loading"><div><div class="spinner"></div>'+(slow?"Still connecting to the data. It may be out of date.":"Loading data…")+'</div></div>');}
+    else{
+      var titles={overview:"Dashboard",renewals:"Renewal Tracker",recerts:"Recertification Checklist",notices:"Notices",ai:"AI Follow-Up",access:"Residents & Access",unit:"Unit"};
+      if(DEMO&&R.page==="access")R.page="overview";
+      var body=R.page==="unit"?viewUnit(R.param):R.page==="renewals"?viewRenewals():R.page==="recerts"?viewRecerts():R.page==="notices"?viewNotices():R.page==="ai"?viewAI():R.page==="access"?viewAccess():viewOverview();
+      var crumb='CedarLoop / <b>'+(R.page==="unit"?"Unit "+esc((S.units[R.param]||{}).unit||""):titles[R.page]||"Dashboard")+'</b>';
+      h=shell(mgrNav(),crumb,previewSelect(),body);
+    }
+  }else{ // resident
+    if(RES_PAGES.indexOf(R.page)<0)R.page="my";
+    h=shell(resNav(),'<b>'+(R.page==="my-docs"?"My Documents":R.page==="my-notices"?"My Notices":"Home")+'</b>',"",viewMy(R.page));
+  }
+  root.innerHTML=h;
+  [].forEach.call(root.querySelectorAll('.tbl table'),function(t){var hs=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent;});[].forEach.call(t.querySelectorAll('tbody tr'),function(r){[].forEach.call(r.children,function(td,i){td.setAttribute('data-label',hs[i]||'');});});});
+  if(fid){var el=document.getElementById(fid);if(el&&el.tagName!=="SELECT"){el.focus();try{if(ss!=null)el.setSelectionRange(ss,ss);}catch(e){}}}
+  if(isMgr()&&!preview&&R.page==="ai"){var l=document.getElementById("chatlog");if(l)l.scrollTop=l.scrollHeight;}
+  if(isMgr()&&!preview&&R.page==="access"){fillNames();searchPeople();}
+}
+async function fillNames(){
+  if(!A.user)return;var els=document.querySelectorAll("[data-uid]");if(!els.length)return;
+  var ids=[].map.call(els,function(e){return e.getAttribute("data-uid");});
+  try{var ps=await A.user.profiles(ids);
+    [].forEach.call(document.querySelectorAll("[data-uid]"),function(e){var p=ps[e.getAttribute("data-uid")];if(p)e.textContent=p.name||"Someone";});
+    [].forEach.call(document.querySelectorAll("[data-av]"),function(e){var p=ps[e.getAttribute("data-av")];if(p)e.src=p.avatarUrl;});}catch(e){}
+}
+var searchSeq=0;
+async function searchPeople(){
+  var box=document.getElementById("presults");if(!box||!A.user)return;
+  var my=++searchSeq,hits=[];
+  try{hits=await A.user.search(ui.pq||"");}catch(e){}
+  if(my!==searchSeq)return;box=document.getElementById("presults");if(!box)return;
+  box.innerHTML="";
+  if(!hits.length){var p=document.createElement("div");p.className="small faint";p.textContent=ui.pq?"No people found.":"Type a name to search your organization.";box.appendChild(p);return;}
+  hits.forEach(function(hp){
+    var row=document.createElement("div");row.className="person";
+    var img=document.createElement("img");img.src=hp.avatarUrl;img.alt="";row.appendChild(img);
+    var nm=document.createElement("span");nm.className="nm";nm.textContent=hp.name+(hp.isMe?" (you)":"");row.appendChild(nm);
+    var cur=S.residents[hp.id];
+    if(cur){var t=document.createElement("span");t.className="small muted";t.textContent="Linked to "+cur.unit;row.appendChild(t);}
+    var b=document.createElement("button");b.className="btn primary sm";b.textContent=cur?"Move to "+ui.punit:"Link to "+ui.punit;
+    b.addEventListener("click",function(){linkPerson(hp.id,ui.punit);});row.appendChild(b);box.appendChild(row);
+  });
+}
+async function linkPerson(uid,code){
+  if(!isMgr())return;var m=mirrorFor(code);if(!m)return;
+  var cur=S.residents[uid];
+  var ok=cur?await upd("residents/"+uid,Object.assign({linkedAt:todayStr()},m)):await setP("residents/"+uid,Object.assign({linkedAt:todayStr(),requests:[]},m));
+  if(ok)toast("Linked to Unit "+code+". Share the page with them as a Contributor.");
+}
+async function unlink(uid){if(!isMgr())return;try{await q("residents/"+uid,function(){return A.db.doc("residents/"+uid).delete();});toast("Unlinked");}catch(e){toast("Couldn't unlink: "+errMsg(e));}}
+
+/* ================= AI ================= */
+function contextText(){
+  var lines=unitList().map(function(u){var i=info(u);
+    return "Unit "+u.unit+", "+u.resident+" (household "+u.household+"): lease ends "+u.leaseEnd+" ("+i.leaseDays+" days), renewal status "+u.renewalStatus+", reminder "+(i.reminder||"none")+(i.noResp?", NO RESPONSE flag":"")+
+    "; recert due "+i.due+" ("+i.dueDays+" days"+(i.overdue?", OVERDUE":"")+"), file status "+i.fileStatus+(i.over?", reported income above limit (staff to review)":"")+
+    "; documents: "+i.docs.map(function(d){return d.name+" = "+d.status;}).join(", ")+"; notices: "+(noticesOf(u.unit).map(function(n){return n.type+" ("+n.status+")";}).join(", ")||"none");});
+  return "You are CedarLoop's assistant for the Compliance Manager at Cedar Loop Apartments, a fictional affordable housing property. Today is "+todayStr()+". Use only the data below. Never decide whether a resident is eligible; income figures are for staff to review. Anything you draft for a resident is a draft for staff to review and approve. Be concise, warm and practical. Use short paragraphs or simple lists.\n\nCURRENT DATA:\n"+lines.join("\n");
+}
+async function sendChat(text){
+  if(aiBusy||!A.sample)return;
+  var inp=document.getElementById("chatin");text=(text||(inp&&inp.value)||"").trim();if(!text)return;
+  aiDraft="";chat.push({role:"user",content:text});chat.push({role:"assistant",content:"Thinking…"});aiBusy=true;render(true);
+  var msgs=chat.slice(0,-1).map(function(m){return {role:m.role,content:m.content};});
+  msgs[msgs.length-1]={role:"user",content:contextText()+"\n\nQUESTION: "+text};
+  var idx=chat.length-1;
+  try{
+    var r=await A.sample(msgs,{cache:false,onText:function(t){chat[idx].content=t.text||"Thinking…";var el=document.querySelector('[data-m="'+idx+'"]');if(el){el.innerHTML=mdLite(chat[idx].content);var l=document.getElementById("chatlog");if(l)l.scrollTop=l.scrollHeight;}}});
+    if(r&&r.text)chat[idx].content=r.text;
+  }catch(e){chat[idx].content=(e&&e.code==="not_granted")?"The AI assistant isn't available in this view.":(e&&e.code==="rate_limited")?"Too many requests right now. Please wait a moment and try again.":"Sorry, I couldn't get an answer. Please try again.";}
+  aiBusy=false;render(true);
+}
+
+/* ================= events ================= */
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("cedarloop-theme",t);}catch(e){}}
+(function(){var t="light";try{t=localStorage.getItem("cedarloop-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}document.documentElement.setAttribute("data-theme",t);})();
+document.addEventListener("click",function(e){
+  var tr=e.target.closest("tr[data-href]");
+  if(tr&&!e.target.closest("a,button,select")){location.hash=tr.getAttribute("data-href");return;}
+  var b=e.target.closest("[data-act],#chatsend");if(!b)return;
+  if(b.id==="chatsend"){sendChat();return;}
+  var act=b.getAttribute("data-act"),g=function(k){return b.getAttribute(k);};
+  switch(act){
+    case "enter":e.preventDefault();enterApp();break;
+    case "demoLogin":if(window.CedarLoopDemo){var rr=g("data-role"),sel=document.getElementById("demoRes");window.CedarLoopDemo.login(rr==="manager"?"manager":"res:"+(sel?sel.value:"2A"));location.hash=rr==="manager"?"overview":"my";location.reload();}break;
+    case "demoLogout":if(window.CedarLoopDemo){window.CedarLoopDemo.logout();location.hash="home";location.reload();}break;
+    case "demoReset":if(window.CedarLoopDemo){creating={};window.CedarLoopDemo.reset();chat=[];toast("Demo data reset to the original sample.");}break;
+    case "scrollSignin":e.preventDefault();var s=document.getElementById("signin");if(s)s.scrollIntoView({behavior:"smooth",block:"center"});break;
+    case "scrollTo":e.preventDefault();var t=document.getElementById(g("data-to"));if(t)t.scrollIntoView({behavior:"smooth"});break;
+    case "theme":setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");render(true);break;
+    case "filter":ui.filter=g("data-f");render(true);break;
+    case "rf":ui.rf=g("data-f");render(true);break;
+    case "nf":ui.nf=g("data-f");render(true);break;
+    case "doc":setDocStatus(g("data-id"),g("data-to"));break;
+    case "approveFile":approveFile(g("data-code"));break;
+    case "approveNotice":approveNotice(g("data-id"));break;
+    case "resSubmit":if(preview)setDocStatus(g("data-id"),"Submitted by Resident");else residentSubmit(g("data-id"));break;
+    case "exitPreview":preview=null;go("overview");break;
+    case "previewUnit":preview=g("data-code");go("my");break;
+    case "unlink":unlink(g("data-id"));break;
+    case "ask":sendChat(g("data-q"));break;
+    case "clearChat":chat=[];render(true);break;
+    case "draftFU":draftFollowUp(g("data-code"));break;
+    case "draftReply":draftReply();break;
+    case "delNotice":deleteNotice(g("data-id"));break;
+  }
+});
+document.addEventListener("change",function(e){
+  var t=e.target;if(!t.getAttribute)return;
+  if(t.getAttribute("data-act")==="renewal")setRenewal(t.getAttribute("data-code"),t.value);
+  else if(t.getAttribute("data-field"))saveNotice(t.getAttribute("data-id"),t.getAttribute("data-field"),t.value);
+  else if(t.id==="previewSel"){preview=t.value||null;go(preview?"my":"overview");}
+  else if(t.id==="punit"){ui.punit=t.value;searchPeople();}
+  else if(t.id==="rqunit"){ui.rqUnit=t.value;}
+});
+document.addEventListener("input",function(e){
+  var t=e.target;
+  if(t.id==="chatin")aiDraft=t.value;
+  else if(t.id==="q"){ui.q=t.value;var w=document.getElementById("tblwrap");if(w)w.innerHTML=unitTable();}
+  else if(t.id==="pq"){ui.pq=t.value;searchPeople();}
+  else if(t.id==="rq"){ui.rq=t.value;}
+});
+document.addEventListener("keydown",function(e){if(e.target.id==="chatin"&&e.key==="Enter"){e.preventDefault();sendChat();}});
+document.addEventListener("focusout",function(){setTimeout(function(){if(pendingRender)render();},300);});
+window.addEventListener("hashchange",function(){parseHash();render(true);window.scrollTo(0,0);});
+
+/* ================= boot ================= */
+function listen(name){
+  var timer=setTimeout(function(){if(!loaded[name]){slow=true;render();}},10000);
+  A.db.collection(name).onSnapshot(function(snap){
+    clearTimeout(timer);var o={};snap.docs.forEach(function(d){o[d.id]=d.data();});
+    S[name]=o;loaded[name]=true;slow=false;render();schedule();
+  },function(){clearTimeout(timer);slow=true;render();});
+}
+parseHash();render(true);
+(async function(){
+  var r=await Promise.all(["db","user","sample"].map(function(n){return claude.use(n).catch(function(){return null;});}));
+  A.db=r[0];A.user=r[1];A.sample=r[2];
+  if(!A.db||!A.user){A.auth="signedOut";render(true);return;}
+  try{A.me=await A.user.me();}catch(e){A.me=null;}
+  if(!A.me||!A.me.id){A.auth="signedOut";render(true);return;}
+  var mgr=false;try{mgr=await A.user.canEdit();}catch(e){}
+  if(mgr){
+    A.auth="manager";["units","docs","files","notices","residents"].forEach(listen);render(true);
+  }else{
+    var t=setTimeout(function(){if(A.auth==="loading"){A.auth="noAccess";render(true);}},10000);
+    A.db.doc("residents/"+A.me.id).onSnapshot(function(s){
+      clearTimeout(t);
+      if(s.exists){S.mine=s.data();var was=A.auth;A.auth="resident";if(was==="loading"&&R.page!=="home")R.page="my";}
+      else{S.mine=null;A.auth="noAccess";}
+      render();
+    },function(){clearTimeout(t);A.auth="noAccess";render(true);});
+  }
+})();
+})();
+</script>
+</body>
+</html>
