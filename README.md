@@ -77,7 +77,7 @@ npm test
 
 | Test file | What it checks |
 |---|---|
-| `api.test.js` | 12 unit tests for the Claude function: validation, same-origin check, rate limit, error handling, no client-supplied system prompts |
+| `api.test.js` | 14 unit tests for the Claude function: validation, same-origin check, rate limit, both Claude connections, error handling, no client-supplied system prompts |
 | `suite.js` | 82 functional tests: every rule above, reminder cut-offs day by day, no duplicate notices across tabs, approvals, AI flows including Claude errors, privacy, sign-in states, XSS escaping, empty database |
 | `standalone.js` | 28 end-to-end tests of the public demo: demo sign-in, data seeded relative to today, privacy rules on the real runtime, AI endpoint, reset, live updates across tabs |
 | `a11y.js` | axe-core WCAG 2.1 A/AA audit of every page in light and dark themes |
@@ -86,8 +86,10 @@ npm test
 ## Deploy on Vercel
 
 1. Import this repository in Vercel. No framework preset or build command is needed: `public/` is served as static files, and `api/claude.js` becomes a serverless function.
-2. Claude is reached through the **Vercel AI Gateway**. On Vercel the function signs in with the project's OIDC token automatically, so no API key is stored anywhere. To use a key instead, set `AI_GATEWAY_API_KEY`.
-3. Optional: set `CEDARLOOP_MODEL` to choose a different model (default `anthropic/claude-sonnet-5`), and set an AI Gateway spend budget for the project.
+2. Connect Claude, in either of two ways (set them in **Project Settings → Environment Variables**, never in code):
+   * **Anthropic API key:** set `ANTHROPIC_API_KEY`. Optional `ANTHROPIC_MODEL` (default `claude-sonnet-4-5`).
+   * **Vercel AI Gateway:** leave `ANTHROPIC_API_KEY` unset. On Vercel the function signs in with the project's OIDC token automatically. Claude models on the AI Gateway need AI Gateway credit on the Vercel team. Optional `CEDARLOOP_MODEL` (default `anthropic/claude-sonnet-5`) and `AI_GATEWAY_API_KEY`.
+3. Redeploy after changing environment variables. Every push to `master` deploys to production.
 
 ## Limits and next steps
 
