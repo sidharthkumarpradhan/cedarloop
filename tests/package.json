@@ -1,0 +1,6 @@
+{
+  "name": "cedarloop-tests",
+  "private": true,
+  "scripts": { "test": "node run-all.js" },
+  "devDependencies": { "playwright": "^1.49.0", "axe-core": "^4.10.0" }
+}
