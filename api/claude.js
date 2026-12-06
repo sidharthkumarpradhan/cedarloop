@@ -3,10 +3,14 @@
 // POST /api/claude  { messages: [{ role: "user" | "assistant", content: string }, ...] }
 //   -> 200 { text, truncated }
 //
-// Claude is reached through the Vercel AI Gateway. On Vercel the function
-// authenticates with the project's OIDC token automatically, so no API key is
-// stored in the code or the repository. Outside Vercel (or to use your own
-// key), set AI_GATEWAY_API_KEY in the environment.
+// Two ways to reach Claude, chosen by environment variables (never by code):
+//   1. ANTHROPIC_API_KEY set: call the Anthropic Messages API directly.
+//      Optional ANTHROPIC_MODEL (default claude-sonnet-4-5).
+//   2. Otherwise: the Vercel AI Gateway. On Vercel the function authenticates
+//      with the project's OIDC token automatically (or AI_GATEWAY_API_KEY).
+//      Optional CEDARLOOP_MODEL (default anthropic/claude-sonnet-5). Claude
+//      models on the AI Gateway need AI Gateway credit on the Vercel team.
+// No key is ever stored in the code or the repository.
 //
 // Guard rails for a public website:
 //   * same-origin requests only, POST only, JSON only
@@ -18,6 +22,8 @@
 
 const GATEWAY_URL = "https://ai-gateway.vercel.sh/v1/chat/completions";
 const MODEL = process.env.CEDARLOOP_MODEL || "anthropic/claude-sonnet-5";
+const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
+const ANTHROPIC_MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5";
 const MAX_MESSAGES = 12;
 const MAX_CHARS_PER_MESSAGE = 12000;
 const MAX_TOTAL_CHARS = 40000;
@@ -110,32 +116,60 @@ async function handler(req, res) {
   const problem = validate(body);
   if (problem) return send(res, 400, { error: problem });
 
-  const token = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || req.headers["x-vercel-oidc-token"];
-  if (!token) return send(res, 503, { error: "Claude is not configured for this deployment yet." });
-
-  const messages = [{ role: "system", content: SYSTEM_GUARD }, ...body.messages.map((m) => ({ role: m.role, content: m.content }))];
-  let upstream;
+  let result;
   try {
-    upstream = await fetch(GATEWAY_URL, {
-      method: "POST",
-      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: MODEL, messages, max_tokens: MAX_OUTPUT_TOKENS, temperature: 0.3 }),
-      signal: AbortSignal.timeout(45_000)
-    });
+    result = process.env.ANTHROPIC_API_KEY ? await viaAnthropic(body.messages) : await viaGateway(body.messages, req);
   } catch {
     return send(res, 502, { error: "Couldn't reach Claude. Please try again." });
   }
-  if (upstream.status === 429) return send(res, 429, { error: "Claude is busy right now. Please try again shortly." });
-  if (!upstream.ok) {
-    const detail = await upstream.text().catch(() => "");
-    console.error("AI Gateway error", upstream.status, detail.slice(0, 500));
+  if (result.status === 503) return send(res, 503, { error: "Claude is not configured for this deployment yet." });
+  if (result.status === 429) return send(res, 429, { error: "Claude is busy right now. Please try again shortly." });
+  if (result.status !== 200) {
+    console.error("Claude upstream error", result.status, String(result.detail || "").slice(0, 500));
     return send(res, 502, { error: "Claude couldn't answer right now. Please try again." });
   }
+  if (!result.text) return send(res, 502, { error: "Claude returned an empty answer. Please try again." });
+  return send(res, 200, { text: result.text, truncated: !!result.truncated });
+}
+
+async function viaGateway(messages, req) {
+  const token = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || req.headers["x-vercel-oidc-token"];
+  if (!token) return { status: 503 };
+  const upstream = await fetch(GATEWAY_URL, {
+    method: "POST",
+    headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: MODEL,
+      messages: [{ role: "system", content: SYSTEM_GUARD }, ...messages.map((m) => ({ role: m.role, content: m.content }))],
+      max_tokens: MAX_OUTPUT_TOKENS,
+      temperature: 0.3
+    }),
+    signal: AbortSignal.timeout(45_000)
+  });
+  if (!upstream.ok) return { status: upstream.status === 429 ? 429 : 502, detail: await upstream.text().catch(() => "") };
   const json = await upstream.json().catch(() => null);
   const choice = json && json.choices && json.choices[0];
   const text = choice && choice.message && typeof choice.message.content === "string" ? choice.message.content.trim() : "";
-  if (!text) return send(res, 502, { error: "Claude returned an empty answer. Please try again." });
-  return send(res, 200, { text, truncated: choice.finish_reason === "length" });
+  return { status: 200, text, truncated: choice && choice.finish_reason === "length" };
+}
+
+async function viaAnthropic(messages) {
+  const upstream = await fetch(ANTHROPIC_URL, {
+    method: "POST",
+    headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: ANTHROPIC_MODEL,
+      system: SYSTEM_GUARD,
+      messages: messages.map((m) => ({ role: m.role, content: m.content })),
+      max_tokens: MAX_OUTPUT_TOKENS,
+      temperature: 0.3
+    }),
+    signal: AbortSignal.timeout(45_000)
+  });
+  if (!upstream.ok) return { status: upstream.status === 429 ? 429 : 502, detail: await upstream.text().catch(() => "") };
+  const json = await upstream.json().catch(() => null);
+  const text = json && Array.isArray(json.content) ? json.content.filter((b) => b.type === "text").map((b) => b.text).join("").trim() : "";
+  return { status: 200, text, truncated: json && json.stop_reason === "max_tokens" };
 }
 
 module.exports = handler;
